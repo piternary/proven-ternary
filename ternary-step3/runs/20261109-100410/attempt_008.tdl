@@ -1,0 +1,16 @@
+# Improved design using a two-level carry-save adder tree
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# First level of CSA
+s1, k1 = csa(p0, p1, 0)
+s2, k2 = csa(p2, p3, 0)
+
+# Second level of CSA to combine the results
+s3, k3 = csa(s1, s2, 0)
+k4 = add(k1, k2)
+
+# Final addition to accumulate the result
+acc_out = add(s3, k4)

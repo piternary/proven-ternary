@@ -1,0 +1,53 @@
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+p4 = mul(w4, x4)
+p5 = mul(w5, x5)
+p6 = mul(w6, x6)
+p7 = mul(w7, x7)
+p8 = mul(w8, x8)
+p9 = mul(w9, x9)
+p10 = mul(w10, x10)
+p11 = mul(w11, x11)
+p12 = mul(w12, x12)
+p13 = mul(w13, x13)
+p14 = mul(w14, x14)
+p15 = mul(w15, x15)
+
+s0, k0 = csa(p0, p1, p2)
+s1, k1 = csa(p3, p4, p5)
+s2, k2 = csa(p6, p7, p8)
+s3, k3 = csa(p9, p10, p11)
+s4, k4 = csa(p12, p13, p14)
+
+s5, k5 = csa(s0, k0, s1)
+s6, k6 = csa(k1, s2, k2)
+s7, k7 = csa(s3, k3, s4)
+
+s8, k8 = csa(s5, k5, s6)
+s9, k9 = csa(k6, s7, k7)
+
+s10, k10 = csa(s8, k8, s9)
+s11, k11 = csa(k9, k4, p15)
+
+s12, k12 = csa(s10, k10, s11)
+a, b = csa(s12, k12, k11)
+
+u, v = csa(acc, a, b)
+uA = lo(u, A)
+vA = lo(v, A)
+
+low_add = add(lo(uA, W+3), lo(vA, W+3))
+low_sum = lo(low_add, W+3)
+carry = hi(low_add, W+3)
+
+u_hi = hi(uA, W+3)
+v_hi = hi(vA, W+3)
+high_m = add(u_hi, v_hi, -1)
+high_0 = add(u_hi, v_hi)
+high_p = add(u_hi, v_hi, 1)
+high_sel = sel(carry, high_m, high_0, high_p)
+high_sum = lo(high_sel, A-(W+3))
+
+acc_out = join(low_sum, high_sum)

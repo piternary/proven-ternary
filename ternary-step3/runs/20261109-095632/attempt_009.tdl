@@ -1,0 +1,12 @@
+# Split the inputs into two groups
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Add the products from the first group
+sum1 = add(p0, p1)
+sum2 = add(p2, p3)
+
+# Add the results from the two groups
+acc_out = add(sum1, sum2)

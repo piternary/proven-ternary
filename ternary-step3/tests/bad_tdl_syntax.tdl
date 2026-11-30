@@ -1,0 +1,3 @@
+# MUST FAIL (TDL error): the weight of mul must be a 1-trit value
+p0 = mul(x0, x1)
+acc_out = p0

@@ -1,0 +1,9 @@
+  check (int16): literal MiniCPM reference greedy token 29370 'Carbon', exact model 29370; max logit difference 0.001717 (logit range 21.6)
+  exact int16 model built and checked (66 s); prompt 25 tokens: [1, 73441, 3060, 5, 2153, 1939, 30078, 59358, 3882, 1675, 1346, 3097, 1629, 18514, 2144, 17251, 12622, 26861, 74, 73440, 59320, 5, 73441, 16434, 5]
+  run X (exact int16 model, Hugging Face float32): 'Ternary weights reduce the number of possible values each weight can take, from 2^8' (125 s)
+  products exact (layer 0, every job, int64 recomputation)
+  run N (bc_np, exact products):                   'Ternary weights reduce the number of possible values each weight can take, from 2^8' (321 s)
+  replay of X's 40,370,176 int16 activations in bc_np: wrong 0 [], boundary cases 28840 (max 4.30e-02 past x.5, tolerance 0.1); tokens from the replay == X's: True
+  replay negative control (one activation moved by 2): caught exactly
+  tokens: N vs X 20/20 (reported: free runs can split on a rounding boundary)
+PREPARE: PASS (527 s)

@@ -1,0 +1,51 @@
+# Improved TDL program using a carry-save adder network
+
+# Define the products
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+p4 = mul(w4, x4)
+p5 = mul(w5, x5)
+p6 = mul(w6, x6)
+p7 = mul(w7, x7)
+p8 = mul(w8, x8)
+p9 = mul(w9, x9)
+p10 = mul(w10, x10)
+p11 = mul(w11, x11)
+p12 = mul(w12, x12)
+p13 = mul(w13, x13)
+p14 = mul(w14, x14)
+p15 = mul(w15, x15)
+
+# Combine products in pairs using CSA
+s0, k0 = csa(p0, p1)
+s1, k1 = csa(p2, p3)
+s2, k2 = csa(p4, p5)
+s3, k3 = csa(p6, p7)
+s4, k4 = csa(p8, p9)
+s5, k5 = csa(p10, p11)
+s6, k6 = csa(p12, p13)
+s7, k7 = csa(p14, p15)
+
+# Combine the intermediate sums and carries
+s01, k01 = csa(s0, s1)
+s012, k012 = csa(s01, s2)
+s0123, k0123 = csa(s012, s3)
+s45, k45 = csa(s4, s5)
+s456, k456 = csa(s45, s6)
+s4567, k4567 = csa(s456, s7)
+s89, k89 = csa(s8, s9)
+s8910, k8910 = csa(s89, s10)
+s891011, k891011 = csa(s8910, s11)
+s89101112, k89101112 = csa(s891011, s12)
+s8910111213, k8910111213 = csa(s89101112, s13)
+s891011121314, k891011121314 = csa(s8910111213, s14)
+s89101112131415, k89101112131415 = csa(s891011121314, s15)
+
+# Combine the final sums and carries
+s01234567, k01234567 = csa(s0123, s4567)
+s89101112131415, k89101112131415 = csa(s89101112131415, s01234567)
+
+# Add the remaining carry to the result
+acc_out = add(s89101112131415, k89101112131415)

@@ -1,0 +1,11 @@
+# Carry-save: compress the four products with rows of trit_add1 (no carry ripple),
+# then one ripple add for the products, then the accumulator.
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+s1, k1 = csa(p0, p1, p2)
+s2, k2 = csa(s1, k1, p3)
+prod = add(s2, k2)
+r = add(acc, prod)
+acc_out = r

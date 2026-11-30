@@ -1,0 +1,10 @@
+# MUST PASS: the literal 0 and 'acc_out = op(...)' (both requested by the model in run 3)
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+s1, k1 = csa(p0, p1)          # two-argument form
+s01 = add(s1, k1, 0)
+s23 = add(p2, p3)
+s = add(s01, s23)
+acc_out = add(acc, s)

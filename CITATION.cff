@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "proven-ternary: verified arithmetic and audited inference for ternary language models on an edge FPGA"
+authors:
+  - family-names: Klicmanas
+    given-names: Valdas
+    affiliation: Independent researcher
+license: Apache-2.0
+repository-code: "https://github.com/piternary/proven-ternary"
+url: "https://piternary.com"
+version: 1.0.0
+date-released: "2026-11-30"
+keywords:
+  - ternary neural networks
+  - FPGA
+  - formal verification
+  - Z3
+  - BitNet
+  - AMD Kria KV260
+preferred-citation:
+  type: report
+  title: "Verified Arithmetic, Audited Inference: Ternary Language Models on an Edge FPGA"
+  authors:
+    - family-names: Klicmanas
+      given-names: Valdas
+      affiliation: Independent researcher
+  doi: "10.5281/zenodo.24688832"
+  url: "https://doi.org/10.5281/zenodo.24688832"
+  publisher:
+    name: Zenodo
+  year: 2026

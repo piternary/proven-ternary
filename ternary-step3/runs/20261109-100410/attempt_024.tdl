@@ -1,0 +1,22 @@
+# Improved design using split and join for better area and delay
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Split the accumulator into lower and higher parts
+acc_lo = lo(acc, W)
+acc_hi = hi(acc, W)
+
+# Add the products into the lower part of the accumulator
+r1 = add(acc_lo, p0)
+r2 = add(r1, p1)
+r3 = add(r2, p2)
+r4 = add(r3, p3)
+
+# Handle the carry by adding it to the higher part of the accumulator
+carry = hi(r4, 1)
+acc_hi = add(acc_hi, carry)
+
+# Join the lower and higher parts back together
+acc_out = join(acc_lo, acc_hi)

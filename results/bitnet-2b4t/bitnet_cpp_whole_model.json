@@ -1,0 +1,36 @@
+{
+ "date": "2026-11-21 20:24",
+ "loadavg_before": [
+  "1.02",
+  "0.90",
+  "0.61"
+ ],
+ "cpu_khz": "1333333",
+ "prompt": "Ternary hardware can run AI with almost no multiplications.",
+ "bench": [
+  {
+   "n_prompt": 14,
+   "n_gen": 0,
+   "avg_ts": 5.551216,
+   "stddev_ts": 0.029714,
+   "type_k": "f16",
+   "model_type": "bitnet-b1.58 2B I2_S - 2 bpw ternary",
+   "model_size": 1836120640
+  },
+  {
+   "n_prompt": 0,
+   "n_gen": 16,
+   "avg_ts": 3.094372,
+   "stddev_ts": 0.003632,
+   "type_k": "f16",
+   "model_type": "bitnet-b1.58 2B I2_S - 2 bpw ternary",
+   "model_size": 1836120640
+  }
+ ],
+ "cli_text": " This is a key factor in the development of AI hardware. The hardware is designed",
+ "cli_ms_per_token": {
+  "prompt eval": 182.83,
+  "eval": 329.02
+ },
+ "same_text_as_hf": true
+}

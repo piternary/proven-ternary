@@ -1,0 +1,9 @@
+  products: 48 positions x 28 layers x 8 runs, 85,327,872 results recomputed from the original safetensors: every one exact (255 s)
+  audit negative control (one result changed by +1 in a copy): found exactly it
+  planted weight (layer 17 down part 1, engine 2, row 1640, input 15359, -1 -> 1): exactly that row moved, by exactly 10; the audit finds only that product wrong: True; restored run identical to the main run: True
+  ARM side replayed on the PC (43,352,064 int8 activations): wrong 0 [], boundary cases 0; final hidden states board vs PC: max |diff| 0.0e+00 (541 s)
+  output layer: int16 activations + scalars bit-identical to the PC's: True; head-engine sums 24 x 131080 = 3,145,920, wrong: 0 (NEGATIVE CONTROL, one sum + 1: found exactly); candidate sets identical: True (sizes [1, 1, 1, 2, 11, 3, 10, 3, 7, 6, 7, 1, 2, 1, 1, 1, 1, 2, 1, 1, 2, 4, 1, 2]); bound held on all rows: True; every token == first argmax of the float32 logits: True
+  planted output-layer weight [59368][3071] 27 -> -23: found exactly, by -117150; restored identical: True
+  tokens: 24/24 identical to falcon_np's run, 24/24 to Hugging Face float32's (reported, not required)
+FALCON AUDIT: PASS (603 s)
+exit 0

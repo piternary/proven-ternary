@@ -1,0 +1,59 @@
+# Found by DeepSeek-V4.1-Flash on 9 Nov 2026 (dot16 run 1, attempt 3), starting from dot16_chain.
+# A carry-save (Wallace-style) tree, then a split final add. Score 3500 = delay 28 x area 125.
+# Beats the chain (12096) but not the simple narrow tree dot16_tree.tdl (3050): the extra csa
+# layers cost more delay than they save in area.
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+p4 = mul(w4, x4)
+p5 = mul(w5, x5)
+p6 = mul(w6, x6)
+p7 = mul(w7, x7)
+p8 = mul(w8, x8)
+p9 = mul(w9, x9)
+p10 = mul(w10, x10)
+p11 = mul(w11, x11)
+p12 = mul(w12, x12)
+p13 = mul(w13, x13)
+p14 = mul(w14, x14)
+p15 = mul(w15, x15)
+
+a1, b1 = csa(p0, p1, p2)
+a2, b2 = csa(p3, p4, p5)
+a3, b3 = csa(p6, p7, p8)
+a4, b4 = csa(p9, p10, p11)
+a5, b5 = csa(p12, p13, p14)
+
+c1, d1 = csa(a1, a2, a3)
+c2, d2 = csa(a4, a5, p15)
+c3, d3 = csa(b1, b2, b3)
+
+e1, f1 = csa(d1, d2, c3)
+e2, f2 = csa(b4, b5, c1)
+
+g1, h1 = csa(f1, f2, d3)
+g2, h2 = csa(c2, e1, e2)
+
+i1, j1 = csa(g2, g1, h2)
+
+q0, q1 = csa(i1, j1, h1)
+
+acc_low = lo(acc, W+3)
+q0l = lo(q0, W+3)
+q1l = lo(q1, W+3)
+
+s0, k0 = csa(acc_low, q0l, q1l)
+
+k0_low = lo(k0, W+3)
+k0_top = hi(k0, W+3)
+
+r_low = add(s0, k0_low)
+low_result = lo(r_low, W+3)
+c_low = hi(r_low, W+3)
+
+acc_high = hi(acc, W+3)
+high_part = add(acc_high, k0_top, c_low)
+
+joined = join(low_result, high_part)
+acc_out = lo(joined, A)

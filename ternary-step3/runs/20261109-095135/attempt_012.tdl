@@ -1,0 +1,9 @@
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+s1, k1 = csa(acc, p0, 0)
+s2, k2 = csa(s1, p1, k1)
+s3, k3 = csa(s2, p2, k3)
+s4, k4 = csa(s3, p3, k3)
+acc_out = s4

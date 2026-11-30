@@ -1,0 +1,6 @@
+  4-bit copy built (3 s); dmax4 / dmax8 median 18.1
+  engine rows 14336, ARM rows 59112: survivors of the 4-bit pass per position: median 56671, max 59112 (of 59112); final candidates identical to the one-stage certificate: True; candidates median 2, max 16
+    survivors: [59073, 59072, 51521, 59051, 53657, 57092, 56609, 41109, 38916, 45711, 59109, 58378, 59096, 58106, 52841, 55258, 52989, 22042, 29138, 56734, 59082, 59058, 59112, 58398, 58665, 49487, 37994, 58398, 54671, 52316, 54777, 38648, 58937, 45894, 58620, 55948, 57261, 44860, 43642, 54398, 58551, 59066, 58942, 59112]
+  engine rows 18432, ARM rows 55016: survivors of the 4-bit pass per position: median 52851, max 55016 (of 55016); final candidates identical to the one-stage certificate: True; candidates median 2, max 16
+    survivors: [54985, 54980, 48057, 54964, 50105, 53242, 52798, 38647, 36537, 42860, 55013, 54376, 55000, 54139, 49436, 51565, 49502, 21036, 27661, 52904, 54988, 54968, 55016, 54393, 54617, 46405, 35888, 54388, 51095, 48974, 51212, 36436, 54863, 43108, 54592, 52214, 53400, 42226, 41011, 50819, 54543, 54973, 54875, 55016]
+  bytes the ARM would read per token with 18432 engine rows: 4-bit 113 MB + survivors x 4 KB (now 225 MB int8) (45 s)

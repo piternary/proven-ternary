@@ -1,0 +1,95 @@
+{
+ "R": 2560,
+ "K": 2560,
+ "tokens": 14,
+ "reps": 20,
+ "cores": 4,
+ "runs": [
+  {
+   "variant": "per_row_call",
+   "threads": 1,
+   "wrong_rows": 0,
+   "first_bad": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "min_us": 2217.5,
+   "median_us": 2250.7
+  },
+  {
+   "variant": "per_row_call",
+   "threads": 4,
+   "wrong_rows": 0,
+   "first_bad": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "min_us": 555.0,
+   "median_us": 560.7
+  },
+  {
+   "variant": "block_call",
+   "threads": 1,
+   "wrong_rows": 0,
+   "first_bad": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "min_us": 2135.5,
+   "median_us": 2163.6
+  },
+  {
+   "variant": "block_call",
+   "threads": 4,
+   "wrong_rows": 0,
+   "first_bad": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "min_us": 535.0,
+   "median_us": 541.5
+  }
+ ],
+ "planted": {
+  "row": 150,
+  "lane": 0,
+  "wrong_rows": 1,
+  "which": 150,
+  "after_restore": 0,
+  "delta": 3,
+  "delta_expected": 3
+ },
+ "numpy": {
+  "float32_blas_us": 25883.7,
+  "int32_us": 30696.7,
+  "float32_exact": true
+ },
+ "quiet": [
+  "BUSY: load 1.33;  2.8 polkitd; 1.1 sshd; 0.9 irq/56-fd4a0000; 0.8 dbus-daemon;"
+ ],
+ "date": "2026-11-21 20:25",
+ "target": "kria",
+ "arch": "aarch64",
+ "probe": [
+  "userspace",
+  "1333333",
+  "1.33 1.21 0.79 1/381 8092",
+  "0"
+ ],
+ "omp": "OMP_WAIT_POLICY=active OMP_PROC_BIND=close",
+ "bitnet_commit": "0b341e582afbf9e1011f24744b554c96a3477eb5",
+ "compile": "g++ -O3 -march=native -fopenmp -Istubs -Ibitnet-src/include bench_i2s.cpp bitnet-src/src/ggml-bitnet-mad.cpp -o bench_i2s",
+ "seconds": 20
+}

@@ -1,0 +1,16 @@
+al = lo(accR, W+3)  # 9 trits
+ahr = hi(accR, W+3)  # 12 trits
+# 4 regs on each
+...
+s = add(al_3, t)  # 10 trits
+sl = lo(s, W+3)  # 9
+sc = hi(s, W+3)  # 1
+# register to stage 6
+slr = reg(sl)
+scr = reg(sc)
+ahrr = reg(ahr_3)
+# stage 6
+hm = add(ahrr, -1)  # 12
+hp = add(ahrr, 1)
+hr = sel(scr, hm, ahrr, hp)
+acc_outR = join(slr, hr)

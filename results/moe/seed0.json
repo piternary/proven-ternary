@@ -1,0 +1,41 @@
+{
+ "run": "Kaggle T4, 17-18 Nov 2026, 1e8 tokens per variant, seed 0, TinyStoriesV2-GPT4, from the log (results.json not downloaded)",
+ "results": [
+  {
+   "variant": "dense_fp",
+   "final_val_loss": 1.541,
+   "perplexity": 4.67,
+   "active_macs_per_token": 4718592,
+   "matrix_MB": 9.44,
+   "matrix_params": 4718592,
+   "minutes": 41
+  },
+  {
+   "variant": "dense_tern",
+   "final_val_loss": 1.671,
+   "perplexity": 5.32,
+   "active_macs_per_token": 4718592,
+   "matrix_MB": 0.93,
+   "matrix_params": 4718592,
+   "minutes": 46
+  },
+  {
+   "variant": "moe_fp",
+   "final_val_loss": 1.498,
+   "perplexity": 4.47,
+   "active_macs_per_token": 4730880,
+   "matrix_MB": 28.34,
+   "matrix_params": 14168064,
+   "minutes": 49
+  },
+  {
+   "variant": "moe_tern",
+   "final_val_loss": 1.597,
+   "perplexity": 4.94,
+   "active_macs_per_token": 4730880,
+   "matrix_MB": 2.83,
+   "matrix_params": 14168064,
+   "minutes": 57
+  }
+ ]
+}

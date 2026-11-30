@@ -1,0 +1,31 @@
+# Found by DeepSeek-V4.1-Flash (deepseek-flash API) on 9 Nov 2026, attempt 2 of its first run.
+# Proven at (W,A) = (2,6) (4,8) (6,21) and also (3,7) (5,9) (8,30) (16,40).
+# Score 858 = delay 22 x area 39 (hand-written narrow_tree: 920, starting chain: 2160).
+# Trick: keep the lowest trit of p3 out of the tree and feed it to the final add as its carry-in,
+# and bypass the low trits of the carry-save results around the ripple add.
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+c = lo(p3, 1)
+q = hi(p3, 1)
+
+s, k = csa(p0, p1, p2)
+s_hi = hi(s, 1)
+k_hi = hi(k, 1)
+
+hs, hk = csa(s_hi, k_hi, q)
+
+hs_hi = hi(hs, 1)
+hk_hi = hi(hk, 1)
+h = add(hs_hi, hk_hi)
+h_lo = lo(h, W)
+
+s_low = lo(s, 1)
+h_low = lo(hs, 1)
+low2 = join(s_low, h_low)
+t = join(low2, h_lo)
+
+r = add(acc, t, c)
+acc_out = lo(r, A)

@@ -1,0 +1,10 @@
+# Narrow adder tree: partial sums only as wide as they need to be.
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+s01 = add(p0, p1)        # W+1 trits
+s23 = add(p2, p3)        # W+1 trits
+s = add(s01, s23)        # W+2 trits
+r = add(acc, s)          # the only full-width adder
+acc_out = r

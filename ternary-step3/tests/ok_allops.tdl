@@ -1,0 +1,21 @@
+# MUST PASS: uses every TDL operation (a compiler test, not a good design).
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+s1, k1 = csa(p0, p1, p2)
+s01 = add(s1, k1)
+t = add(s01, p3)
+lo_acc = lo(acc, W+2)
+hi_acc = hi(acc, W+2)
+low = add(lo_acc, t)                 # W+3 trits
+low_sum = lo(low, W+2)
+carry = hi(low, W+2)                 # 1 trit
+top = hi(hi_acc, 1)
+bottom = lo(hi_acc, 1)
+cz = lo(carry, 3)                    # lo wider than its input: zero-extends
+high0 = add(bottom, cz)
+high1 = shift(top, 1)                # top * 3
+high = add(high1, high0)
+r0 = join(low_sum, high)
+acc_out = r0

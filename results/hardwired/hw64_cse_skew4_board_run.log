@@ -1,0 +1,100 @@
+$ sudo -n true && echo reachable
+reachable
+(exit 0, 0 s)
+
+$ rm -rf runs/hw64_cse_skew4 && mkdir -p runs/hw64_cse_skew4
+(exit 0, 0 s)
+
+$ cd runs/hw64_cse_skew4 && tar xzf ternary-hw64.tar.gz && cp kv260_ternary.py ternary-hw64/ && echo unpacked
+unpacked
+(exit 0, 1 s)
+
+$ cd runs/hw64_cse_skew4/ternary-hw64 && sudo sh install.sh
+remove from slot 0 returns: 0 (Ok)
+ternary-hw64: loaded to slot 0
+loaded ternary-hw64; now: sudo python3 kv260_ternary.py check
+(exit 0, 2 s)
+
+$ cd runs/hw64_cse_skew4/ternary-hw64 && sudo python3 kv260_ternary.py check
+  pl_clk0 (AXI and clock-generator input): 100.0000 MHz (read from /sys/kernel/debug/clk/pl0_ref/clk_rate)
+Design hw64_cse_skew4 (hw64, latency 10), built 2026-11-18 13:35
+  clock set to 100.00 MHz (D, M, O = (3, 45, 15)); measured 100.00 MHz
+  temperatures: temp0_ps_temp 27.6 C, temp1_remote_temp 27.4 C, temp2_pl_temp 26.6 C
+  manual mode, 20 vectors from the PC (zero, extremes, random): all correct
+  manual mode, 200 new random vectors checked with the formula here: all correct
+    self-test seed 1, 8192 cycles: OK
+    self-test seed 2, 8192 cycles: OK
+    self-test seed 3, 8192 cycles: OK
+    self-test seed 4, 8192 cycles: OK
+    self-test seed 5, 8192 cycles: OK
+RESULT: ALL CORRECT on the real chip
+(exit 0, 4 s)
+
+$ rm -rf /tmp/tern_planted && cp -r runs/hw64_cse_skew4/ternary-hw64 /tmp/tern_planted && cd /tmp/tern_planted && python3 - <<'EOF'
+
+import json
+E = json.load(open("expected.json"))
+i, o = E["vectors"][7]
+E["vectors"][7] = [i, format(int(o, 16) ^ (1 << 40), "x")]
+s, n, h = E["selftest"][2]
+E["selftest"][2] = [s, n, format(int(h, 16) ^ 1, "x")]
+json.dump(E, open("expected.json", "w"))
+print("planted: vector 7 output bit 40 flipped; self-test seed", s, "checksum bit 0 flipped")
+
+EOF
+sudo python3 kv260_ternary.py check
+planted: vector 7 output bit 40 flipped; self-test seed 3 checksum bit 0 flipped
+  pl_clk0 (AXI and clock-generator input): 100.0000 MHz (read from /sys/kernel/debug/clk/pl0_ref/clk_rate)
+Design hw64_cse_skew4 (hw64, latency 10), built 2026-11-18 13:35
+  clock set to 100.00 MHz (D, M, O = (3, 45, 15)); measured 100.00 MHz
+  temperatures: temp0_ps_temp 28.7 C, temp1_remote_temp 28.0 C, temp2_pl_temp 26.6 C
+    vector 7: WRONG output, first differing bit 40
+  manual mode, 20 vectors from the PC (zero, extremes, random): 1 WRONG
+  manual mode, 200 new random vectors checked with the formula here: all correct
+    self-test seed 1, 8192 cycles: OK
+    self-test seed 2, 8192 cycles: OK
+    self-test seed 3, 8192 cycles: WRONG (checksum 0xb820878097cd7b003ab4940ac4922ff2afa7f16c06938725a8479552b6cb9fbc533c0e27db60cdb9e27962e2905ecd44226c509d9a31a0ea, expected b820878097cd7b003ab4940ac4922ff2afa7f16c06938725a8479552b6cb9fbc533c0e27db60cdb9e27962e2905ecd44226c509d9a31a0eb; vectors 8192)
+    self-test seed 4, 8192 cycles: OK
+    self-test seed 5, 8192 cycles: OK
+RESULT: ERRORS FOUND
+(exit 1, 4 s)
+
+$ cd runs/hw64_cse_skew4/ternary-hw64 && sudo python3 -u kv260_ternary.py sweep 280 700 10
+  pl_clk0 (AXI and clock-generator input): 100.0000 MHz (read from /sys/kernel/debug/clk/pl0_ref/clk_rate)
+Reference at 100 MHz (seed 7, 400000000 cycles) ...
+ target   actual  measured  short checks  long run   temperatures
+    280   280.00    280.00            OK        OK   temp0_ps_temp 27.2 C, temp1_remote_temp 29.0 C, temp2_pl_temp 28.6 C
+    290   290.00    290.00            OK        OK   temp0_ps_temp 27.9 C, temp1_remote_temp 28.7 C, temp2_pl_temp 28.7 C
+    300   300.00    300.00            OK        OK   temp0_ps_temp 27.6 C, temp1_remote_temp 29.4 C, temp2_pl_temp 29.2 C
+    310   310.00    310.00            OK        OK   temp0_ps_temp 28.4 C, temp1_remote_temp 29.6 C, temp2_pl_temp 29.3 C
+    320   320.00    320.00            OK        OK   temp0_ps_temp 29.1 C, temp1_remote_temp 28.6 C, temp2_pl_temp 29.4 C
+    330   330.00    330.00            OK        OK   temp0_ps_temp 29.6 C, temp1_remote_temp 30.0 C, temp2_pl_temp 29.8 C
+    340   340.00    340.00            OK        OK   temp0_ps_temp 30.7 C, temp1_remote_temp 29.4 C, temp2_pl_temp 29.7 C
+    350   350.00    350.00            OK        OK   temp0_ps_temp 27.0 C, temp1_remote_temp 29.4 C, temp2_pl_temp 30.2 C
+    360   360.00    360.00            OK        OK   temp0_ps_temp 29.1 C, temp1_remote_temp 30.8 C, temp2_pl_temp 30.3 C
+    370   370.00    370.00            OK        OK   temp0_ps_temp 28.9 C, temp1_remote_temp 30.6 C, temp2_pl_temp 30.5 C
+    380   380.00    380.00            OK        OK   temp0_ps_temp 29.6 C, temp1_remote_temp 31.4 C, temp2_pl_temp 30.9 C
+    390   390.00    390.00            OK        OK   temp0_ps_temp 30.2 C, temp1_remote_temp 31.2 C, temp2_pl_temp 30.9 C
+    400   400.00    400.00            OK        OK   temp0_ps_temp 29.9 C, temp1_remote_temp 32.5 C, temp2_pl_temp 31.0 C
+    410   410.00    410.00            OK        OK   temp0_ps_temp 31.1 C, temp1_remote_temp 32.2 C, temp2_pl_temp 31.4 C
+    420   420.00    420.00            OK        OK   temp0_ps_temp 29.8 C, temp1_remote_temp 31.1 C, temp2_pl_temp 31.4 C
+    430   430.00    430.00            OK        OK   temp0_ps_temp 30.2 C, temp1_remote_temp 31.9 C, temp2_pl_temp 31.7 C
+    440   440.00    440.00            OK        OK   temp0_ps_temp 30.7 C, temp1_remote_temp 32.7 C, temp2_pl_temp 31.7 C
+    450   450.00    450.00            OK        OK   temp0_ps_temp 30.8 C, temp1_remote_temp 30.9 C, temp2_pl_temp 32.2 C
+    460   460.00    460.00            OK        OK   temp0_ps_temp 29.0 C, temp1_remote_temp 32.3 C, temp2_pl_temp 32.0 C
+    470   470.00    470.00            OK        OK   temp0_ps_temp 30.9 C, temp1_remote_temp 32.4 C, temp2_pl_temp 32.4 C
+    480   480.00    480.00            OK        OK   temp0_ps_temp 31.6 C, temp1_remote_temp 32.3 C, temp2_pl_temp 32.4 C
+    490   490.00    490.00            OK        OK   temp0_ps_temp 31.6 C, temp1_remote_temp 31.1 C, temp2_pl_temp 32.5 C
+    500   500.00    500.00            OK        OK   temp0_ps_temp 31.5 C, temp1_remote_temp 32.7 C, temp2_pl_temp 33.0 C
+    510   510.00    510.00            OK        OK   temp0_ps_temp 30.9 C, temp1_remote_temp 32.7 C, temp2_pl_temp 32.9 C
+    520   520.00    520.00     2/3 WRONG     WRONG   temp0_ps_temp 30.6 C, temp1_remote_temp 31.9 C, temp2_pl_temp 33.3 C
+    530   530.00    530.00     3/3 WRONG     WRONG   temp0_ps_temp 30.2 C, temp1_remote_temp 31.6 C, temp2_pl_temp 33.4 C
+Two failing steps in a row: stopping.
+Clock set back to 100 MHz.
+SWEEP RESULT: highest correct 510.0 MHz; first failure 520.0 MHz; range 280-700 step 10
+(exit 0, 33 s)
+
+$ cd runs/hw64_cse_skew4/ternary-hw64 && sudo python3 kv260_ternary.py freq 100
+  pl_clk0 (AXI and clock-generator input): 100.0000 MHz (read from /sys/kernel/debug/clk/pl0_ref/clk_rate)
+  requested 100.0 MHz -> MMCM 100.00 MHz (D, M, O = (3, 45, 15)); measured 100.00 MHz
+(exit 0, 3 s)

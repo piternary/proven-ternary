@@ -1,0 +1,26 @@
+{
+ "bitnet_engines": {
+  "window_s": [
+   91.5,
+   96.1
+  ],
+  "mean_W": 6.26,
+  "median_W": 6.21,
+  "ms_per_token": 77.8,
+  "J_per_token": 0.49,
+  "idle_own_bitstream_W": 3.87,
+  "idle_vendor_W": 3.16
+ },
+ "bitnet_cpp": {
+  "window_s": [
+   75,
+   100
+  ],
+  "mean_W": 4.74,
+  "tokens_per_s": 3.03,
+  "J_per_token": 1.56,
+  "idle_vendor_W": 3.05
+ },
+ "note": "SOM power (INA260, 5 V input), 20 Hz. Engine window = prompt+generation incl. untimed ARM checks; energy/token = mean power x timed ms/token. Not wall power, not carrier/fan.",
+ "date": "2026-11-26"
+}

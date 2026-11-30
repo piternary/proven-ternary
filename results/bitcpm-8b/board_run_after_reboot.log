@@ -1,0 +1,77 @@
+21101
+  710
+MemTotal:        3999568 kB
+MemAvailable:    3388648 kB
+CmaTotal:        1638400 kB
+CmaFree:          554968 kB
+  stick: 21101 MB free, 0 MB still to copy (+ ~800 MB board_out.npz); microSD home: 710 MB free -> OK
+  DMA (CMA) memory: 1600 MiB total; the 8B run needs >= 1536 MiB (1472 for the ternary weights) + ~16 the system uses -> OK
+  output layer: 5120 rows per head engine, 52968 rows on the ARM
+  RAM: 3905 MiB total, 3309 MiB available
+BitCPM-CANN-8B, all 32 layers, on 4 engines + the ARM; clock measured 249.993 MHz (built for 250); tick counters agree: yes
+  SHA-256 of eng_w5.bin, head_w.bin, head.npz, params.npz, embed.bf16, lm_head.bf16 checked (107 s)
+  1518 MB of ternary weights (5 per byte) in DMA memory as 192 runs (69 s)
+  output layer: 59 MB of int8 rows on 4 head engines (rows per engine [3584, 3584, 3584, 3584]), 242 MB (59112 rows) on the ARM at the same time (DMA memory free after the ternary weights: 82 MiB of 1600; 3 s); certified argmax + exact float32 rescore from lm_head.bf16
+  pos  0 token      1:  140.9 ms (engines 109.5, host C 120.3, rest of the layers  18.7)
+  pos  1 token  73441:  137.4 ms (engines 108.9, host C 117.1, rest of the layers  18.5)
+  pos  2 token   3060:  137.8 ms (engines 108.9, host C 117.4, rest of the layers  18.7)
+  pos  3 token      5:  136.5 ms (engines 108.8, host C 116.9, rest of the layers  17.9)
+  pos  4 token   2153:  138.4 ms (engines 109.1, host C 117.3, rest of the layers  19.3)
+  pos  5 token   1939:  139.1 ms (engines 108.9, host C 118.5, rest of the layers  18.8)
+  pos  6 token  30078:  137.6 ms (engines 108.8, host C 116.9, rest of the layers  19.0)
+  pos  7 token  59358:  139.0 ms (engines 109.0, host C 117.5, rest of the layers  19.7)
+  pos  8 token   3882:  138.2 ms (engines 108.8, host C 116.9, rest of the layers  19.5)
+  pos  9 token   1675:  138.7 ms (engines 108.9, host C 117.4, rest of the layers  19.5)
+  pos 10 token   1346:  138.6 ms (engines 108.7, host C 116.8, rest of the layers  20.1)
+  pos 11 token   3097:  138.8 ms (engines 109.0, host C 117.1, rest of the layers  19.9)
+  pos 12 token   1629:  141.5 ms (engines 108.9, host C 119.3, rest of the layers  20.5)
+  pos 13 token  18514:  139.9 ms (engines 109.1, host C 117.4, rest of the layers  20.7)
+  pos 14 token   2144:  142.1 ms (engines 108.8, host C 118.5, rest of the layers  21.8)
+  pos 15 token  17251:  141.2 ms (engines 108.9, host C 117.1, rest of the layers  22.4)
+  pos 16 token  12622:  140.6 ms (engines 108.9, host C 117.3, rest of the layers  21.6)
+  pos 17 token  26861:  139.7 ms (engines 108.8, host C 117.1, rest of the layers  20.9)
+  pos 18 token     74:  141.3 ms (engines 109.2, host C 117.3, rest of the layers  22.2)
+  pos 19 token  73440:  140.5 ms (engines 109.0, host C 117.0, rest of the layers  21.7)
+  pos 20 token  59320:  141.3 ms (engines 108.8, host C 117.0, rest of the layers  22.6)
+  pos 21 token      5:  141.2 ms (engines 109.0, host C 118.1, rest of the layers  22.5)
+  pos 22 token  73441:  140.1 ms (engines 108.7, host C 116.9, rest of the layers  22.5)
+  pos 23 token  16434:  143.9 ms (engines 108.8, host C 118.5, rest of the layers  23.7)
+  pos 24 token      5:  140.6 ms (engines 108.7, host C 116.9, rest of the layers  23.0) + output layer  51.1 ms -> 59351 [head engines 8.3 ms, ARM rows 45.8 ms, 1 candidates]
+  pos 25 token  59351:  141.7 ms (engines 109.0, host C 117.2, rest of the layers  23.0) + output layer  51.4 ms -> 3097 [head engines 8.3 ms, ARM rows 46.1 ms, 1 candidates]
+  pos 26 token   3097:  141.7 ms (engines 108.8, host C 117.0, rest of the layers  24.0) + output layer  54.3 ms -> 1629 [head engines 8.2 ms, ARM rows 49.1 ms, 1 candidates]
+  pos 27 token   1629:  159.8 ms (engines 110.5, host C 125.9, rest of the layers  33.2) + output layer  53.3 ms -> 18514 [head engines 8.3 ms, ARM rows 48.0 ms, 1 candidates]
+  pos 28 token  18514:  142.1 ms (engines 108.9, host C 117.2, rest of the layers  24.3) + output layer  55.9 ms -> 6391 [head engines 8.2 ms, ARM rows 49.0 ms, 3 candidates]
+  pos 29 token   6391:  142.8 ms (engines 108.7, host C 116.9, rest of the layers  24.1) + output layer  52.5 ms -> 1358 [head engines 8.3 ms, ARM rows 47.2 ms, 1 candidates]
+  pos 30 token   1358:  143.2 ms (engines 109.1, host C 117.2, rest of the layers  24.3) + output layer  52.8 ms -> 2189 [head engines 8.3 ms, ARM rows 46.6 ms, 2 candidates]
+  pos 31 token   2189:  143.7 ms (engines 108.8, host C 117.0, rest of the layers  25.1) + output layer  52.1 ms -> 1379 [head engines 8.2 ms, ARM rows 46.9 ms, 1 candidates]
+  pos 32 token   1379:  144.4 ms (engines 109.1, host C 118.4, rest of the layers  24.3) + output layer  57.9 ms -> 3259 [head engines 8.3 ms, ARM rows 46.3 ms, 9 candidates]
+  pos 33 token   3259:  143.8 ms (engines 108.7, host C 117.2, rest of the layers  24.9) + output layer  52.7 ms -> 3756 [head engines 8.2 ms, ARM rows 48.6 ms, 2 candidates]
+  pos 34 token   3756:  143.9 ms (engines 109.1, host C 117.3, rest of the layers  24.9) + output layer  58.3 ms -> 2351 [head engines 8.2 ms, ARM rows 46.8 ms, 10 candidates]
+  pos 35 token   2351:  144.1 ms (engines 109.0, host C 117.6, rest of the layers  24.9) + output layer  53.0 ms -> 5157 [head engines 8.4 ms, ARM rows 46.8 ms, 2 candidates]
+  pos 36 token   5157:  144.6 ms (engines 108.8, host C 116.9, rest of the layers  26.1) + output layer  51.1 ms -> 1571 [head engines 8.2 ms, ARM rows 45.5 ms, 1 candidates]
+  pos 37 token   1571:  144.6 ms (engines 108.9, host C 117.6, rest of the layers  25.3) + output layer  51.8 ms -> 2661 [head engines 8.2 ms, ARM rows 45.6 ms, 2 candidates]
+  pos 38 token   2661:  144.9 ms (engines 108.7, host C 117.1, rest of the layers  26.1) + output layer  51.8 ms -> 59342 [head engines 8.3 ms, ARM rows 46.5 ms, 2 candidates]
+  pos 39 token  59342:  144.5 ms (engines 108.7, host C 117.0, rest of the layers  25.7) + output layer  53.5 ms -> 1525 [head engines 8.3 ms, ARM rows 45.8 ms, 5 candidates]
+  pos 40 token   1525:  148.7 ms (engines 109.0, host C 119.2, rest of the layers  27.8) + output layer  53.6 ms -> 59320 [head engines 8.2 ms, ARM rows 45.8 ms, 4 candidates]
+  pos 41 token  59320:  150.5 ms (engines 109.0, host C 121.0, rest of the layers  28.8) + output layer  51.9 ms -> 59349 [head engines 8.2 ms, ARM rows 45.6 ms, 2 candidates]
+  pos 42 token  59349:  145.6 ms (engines 108.9, host C 117.2, rest of the layers  26.8) + output layer  52.0 ms -> 59500 [head engines 8.3 ms, ARM rows 45.6 ms, 3 candidates]
+  pos 43 token  59500:  146.3 ms (engines 108.7, host C 117.1, rest of the layers  27.5) + output layer  53.6 ms -> 59384 [head engines 8.3 ms, ARM rows 46.4 ms, 4 candidates]
+  planted: layer 17 down part 1 weight [2150][16381] 0 -> 1 on engine 2: only that row moved (hi slot 1, lo slot 49); restored: identical to the main run
+  planted (output layer): int8 weight [11752][4095] -26 -> -76 on head engine 3: only that row moved, by exactly 2100; restored: identical
+  board_out.npz written to /mnt/ternary/bitcpm-data
+RESULT: prompt 25 tokens, 20 generated: [59351, 3097, 1629, 18514, 6391, 1358, 2189, 1379, 3259, 3756, 2351, 5157, 1571, 2661, 59342, 1525, 59320, 59349, 59500, 59384]
+  per prompt token: 139.76 ms (engines 108.93); per generated token: 198.65 ms = layers 145.3 (engines 108.98, host C 118.0, rest 25.84) + output layer 53.35 (head engines 8.25, ARM rows 46.74 at the same time, certificate 1.43, quantise 1.8, rescore 2.55) -> 5.03 tokens/s
+BITCPM BOARD RUN: DONE, hardware checks ok (the PC audit decides)
+audit on the PC:
+Traceback (most recent call last):
+  File "<project>/ternary-step3/bitcpm/run_bitcpm.py", line 169, in <module>
+    sys.exit(0 if run() else 1)
+                  ~~~^^
+  File "<project>/ternary-step3/bitcpm/run_bitcpm.py", line 146, in run
+    ok_a, S = AU.audit(local, log=log)
+              ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<project>/ternary-step3/bitcpm/bc_audit.py", line 101, in audit
+    sd = BM.load_sd("8b")
+  File "<project>/ternary-step3/bitcpm/model.py", line 41, in load_sd
+    import torch
+ModuleNotFoundError: No module named 'torch'

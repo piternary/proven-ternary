@@ -1,0 +1,24 @@
+# Improved design using CSA for better area and delay
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Split the accumulator into lower and higher parts
+acc_lo = lo(acc, W)
+acc_hi = hi(acc, W)
+
+# Perform CSA to add products and carry
+s0, k0 = csa(acc_lo, p0, 0)
+s1, k1 = csa(s0, p1, 0)
+s2, k2 = csa(s1, p2, 0)
+s3, k3 = csa(s2, p3, 0)
+s4, k4 = csa(s3, k2, 0)
+s5, k5 = csa(s4, k3, 0)
+s6, k6 = csa(s5, k4, 0)
+
+# Handle the final carry by adding it to the temporary higher part
+temp_acc_hi = add(acc_hi, k6)
+
+# Join the lower and higher parts back together
+acc_out = join(s6, temp_acc_hi)

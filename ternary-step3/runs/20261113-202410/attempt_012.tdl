@@ -1,0 +1,8 @@
+ahl0 = lo(ah0_5, 1)
+ahh0 = hi(ah0_5, 1)
+hl0 = add(ahl0, c0r)
+ch0 = hi(hl0, 1)
+hv0 = add(ahh0, ch0)
+hg0 = join(lo(hl0, 1), hv0)
+hh0 = lo(hg0, A-(W+3))
+acc_out0 = join(l0r, hh0)

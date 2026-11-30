@@ -1,0 +1,20 @@
+# Split the inputs into two groups
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Use CSA to add the products from the first group
+s1, k1 = csa(p0, p1, 0)
+s2, k2 = csa(s1, k1, 0)
+
+# Use CSA to add the products from the second group
+s3, k3 = csa(p2, p3, 0)
+s4, k4 = csa(s3, k3, 0)
+
+# Add the results from the two groups using CSA
+s5, k5 = csa(s2, s4, 0)
+s6, k6 = csa(k2, k4, 0)
+
+# Use another CSA to combine the final results
+acc_out, _ = csa(s5, s6, 0)

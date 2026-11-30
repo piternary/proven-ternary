@@ -1,0 +1,41 @@
+# Improved dot16 using a carry-save adder tree
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+p4 = mul(w4, x4)
+p5 = mul(w5, x5)
+p6 = mul(w6, x6)
+p7 = mul(w7, x7)
+p8 = mul(w8, x8)
+p9 = mul(w9, x9)
+p10 = mul(w10, x10)
+p11 = mul(w11, x11)
+p12 = mul(w12, x12)
+p13 = mul(w13, x13)
+p14 = mul(w14, x14)
+p15 = mul(w15, x15)
+
+# First level of CSA tree
+s0, k0 = csa(p0, p1)
+s1, k1 = csa(p2, p3)
+s2, k2 = csa(p4, p5)
+s3, k3 = csa(p6, p7)
+s4, k4 = csa(p8, p9)
+s5, k5 = csa(p10, p11)
+s6, k6 = csa(p12, p13)
+s7, k7 = csa(p14, p15)
+
+# Second level of CSA tree
+s01, k01 = csa(s0, s1)
+s23, k23 = csa(s2, s3)
+s45, k45 = csa(s4, s5)
+s67, k67 = csa(s6, s7)
+
+s0123, k0123 = csa(s01, s23)
+s4567, k4567 = csa(s45, s67)
+
+s01234567, k01234567 = csa(s0123, s4567)
+
+# Final addition
+acc_out = add(acc, s01234567, k01234567)

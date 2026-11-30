@@ -1,0 +1,23 @@
+# Improved design using a more efficient tree structure
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Add products in parallel with dummy trits of 0
+s1, k1 = csa(p0, p1, 0)
+s2, k2 = csa(p2, p3, 0)
+
+# Combine the first two partial sums
+s3, k3 = csa(s1, s2, 0)
+
+# Combine the second two partial sums
+s4, k4 = csa(k1, k2, 0)
+
+# Add the combined sums with the accumulator
+r1 = add(acc, s3)
+r2 = add(r1, k3)
+r3 = add(r2, s4)
+r4 = add(r3, k4)
+
+acc_out = r4

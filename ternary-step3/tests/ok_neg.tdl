@@ -1,0 +1,16 @@
+# MUST PASS: negation by wiring. Each product is negated twice, or the sum is formed as
+# a - (-b): the signs must cancel exactly.
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+m1 = neg(p1)
+mm1 = neg(m1)            # back to +p1
+s01 = add(p0, mm1)
+m3 = neg(p3)
+d = add(p2, m3)          # p2 - p3
+md = neg(d)              # p3 - p2
+e = add(md, p2)          # p3
+e2 = add(e, p2)          # p3 + p2
+s = add(s01, e2)
+acc_out = add(acc, s)

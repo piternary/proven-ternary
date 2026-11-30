@@ -1,0 +1,401 @@
+{
+ "tool": "Vivado 2025.2",
+ "part": "xck26-sfvc784-2LV-c",
+ "rule": "score = max(LUTs, design FFs/2) x clock period ns, median over the problem's placement directives",
+ "designs": [
+  {
+   "design": "hw16_tree",
+   "problem": "hw16",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "WLDrivenBlockPlacement",
+    "AltSpreadLogic_high",
+    "ExtraTimingOpt"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 5437,
+     "all_registers": 2400,
+     "wns_ns": -5.374,
+     "fmax_mhz": 143.4,
+     "score": 37918
+    },
+    {
+     "directive": "Default",
+     "luts": 5421,
+     "all_registers": 2400,
+     "wns_ns": -5.123,
+     "fmax_mhz": 148.7,
+     "score": 36445
+    },
+    {
+     "directive": "Explore",
+     "luts": 5421,
+     "all_registers": 2400,
+     "wns_ns": -5.123,
+     "fmax_mhz": 148.7,
+     "score": 36445
+    },
+    {
+     "directive": "ExtraTimingOpt",
+     "luts": 5437,
+     "all_registers": 2400,
+     "wns_ns": -5.392,
+     "fmax_mhz": 143.0,
+     "score": 38016
+    },
+    {
+     "directive": "WLDrivenBlockPlacement",
+     "luts": 5419,
+     "all_registers": 2400,
+     "wns_ns": -5.06,
+     "fmax_mhz": 150.2,
+     "score": 36091
+    }
+   ],
+   "score": 36445,
+   "luts": 5421,
+   "fmax_mhz": 148.7,
+   "unused_older_placements": []
+  },
+  {
+   "design": "hw16_csel",
+   "problem": "hw16",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "WLDrivenBlockPlacement",
+    "AltSpreadLogic_high",
+    "ExtraTimingOpt"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 5468,
+     "all_registers": 2400,
+     "wns_ns": -4.971,
+     "fmax_mhz": 152.2,
+     "score": 35930
+    },
+    {
+     "directive": "Default",
+     "luts": 5462,
+     "all_registers": 2400,
+     "wns_ns": -4.874,
+     "fmax_mhz": 154.5,
+     "score": 35361
+    },
+    {
+     "directive": "Explore",
+     "luts": 5462,
+     "all_registers": 2400,
+     "wns_ns": -4.874,
+     "fmax_mhz": 154.5,
+     "score": 35361
+    },
+    {
+     "directive": "ExtraTimingOpt",
+     "luts": 5469,
+     "all_registers": 2400,
+     "wns_ns": -4.839,
+     "fmax_mhz": 155.3,
+     "score": 35215
+    },
+    {
+     "directive": "WLDrivenBlockPlacement",
+     "luts": 5457,
+     "all_registers": 2400,
+     "wns_ns": -4.906,
+     "fmax_mhz": 153.7,
+     "score": 35503
+    }
+   ],
+   "score": 35361,
+   "luts": 5462,
+   "fmax_mhz": 154.5,
+   "unused_older_placements": []
+  },
+  {
+   "design": "hw16_deepseek_pipe6",
+   "problem": "hw16",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "WLDrivenBlockPlacement",
+    "AltSpreadLogic_high",
+    "ExtraTimingOpt"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 4807,
+     "all_registers": 5256,
+     "wns_ns": -1.139,
+     "fmax_mhz": 365.1,
+     "score": 13166
+    },
+    {
+     "directive": "Default",
+     "luts": 4792,
+     "all_registers": 5200,
+     "wns_ns": -0.932,
+     "fmax_mhz": 394.9,
+     "score": 12133
+    },
+    {
+     "directive": "Explore",
+     "luts": 4792,
+     "all_registers": 5200,
+     "wns_ns": -0.996,
+     "fmax_mhz": 385.2,
+     "score": 12440
+    },
+    {
+     "directive": "ExtraTimingOpt",
+     "luts": 4807,
+     "all_registers": 5256,
+     "wns_ns": -1.189,
+     "fmax_mhz": 358.6,
+     "score": 13407
+    },
+    {
+     "directive": "WLDrivenBlockPlacement",
+     "luts": 4793,
+     "all_registers": 5200,
+     "wns_ns": -0.924,
+     "fmax_mhz": 396.2,
+     "score": 12098
+    }
+   ],
+   "score": 12440,
+   "luts": 4792,
+   "fmax_mhz": 385.2,
+   "unused_older_placements": [
+    "ExtraNetDelay_high"
+   ]
+  },
+  {
+   "design": "hw16_cse_skew4",
+   "problem": "hw16",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "WLDrivenBlockPlacement",
+    "AltSpreadLogic_high",
+    "ExtraTimingOpt"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 5384,
+     "all_registers": 7138,
+     "wns_ns": -0.33,
+     "fmax_mhz": 518.1,
+     "score": 10391
+    },
+    {
+     "directive": "Default",
+     "luts": 5383,
+     "all_registers": 7162,
+     "wns_ns": -0.049,
+     "fmax_mhz": 606.4,
+     "score": 8877
+    },
+    {
+     "directive": "Explore",
+     "luts": 5385,
+     "all_registers": 7162,
+     "wns_ns": -0.073,
+     "fmax_mhz": 597.7,
+     "score": 9009
+    },
+    {
+     "directive": "ExtraTimingOpt",
+     "luts": 5384,
+     "all_registers": 7138,
+     "wns_ns": -0.314,
+     "fmax_mhz": 522.5,
+     "score": 10305
+    },
+    {
+     "directive": "WLDrivenBlockPlacement",
+     "luts": 5381,
+     "all_registers": 7162,
+     "wns_ns": -0.094,
+     "fmax_mhz": 590.3,
+     "score": 9115
+    }
+   ],
+   "score": 9115,
+   "luts": 5381,
+   "fmax_mhz": 590.3,
+   "unused_older_placements": []
+  },
+  {
+   "design": "hw64_tree",
+   "problem": "hw64",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "AltSpreadLogic_high"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 61108,
+     "all_registers": 9600,
+     "wns_ns": -12.313,
+     "fmax_mhz": 71.9,
+     "score": 850196
+    },
+    {
+     "directive": "Default",
+     "luts": 61113,
+     "all_registers": 9600,
+     "wns_ns": -12.246,
+     "fmax_mhz": 72.2,
+     "score": 846171
+    },
+    {
+     "directive": "Explore",
+     "luts": 61109,
+     "all_registers": 9600,
+     "wns_ns": -12.268,
+     "fmax_mhz": 72.1,
+     "score": 847460
+    }
+   ],
+   "score": 847460,
+   "luts": 61109,
+   "fmax_mhz": 72.1,
+   "unused_older_placements": []
+  },
+  {
+   "design": "hw64_csel",
+   "problem": "hw64",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "AltSpreadLogic_high"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 61466,
+     "all_registers": 9600,
+     "wns_ns": -9.946,
+     "fmax_mhz": 86.6,
+     "score": 709686
+    },
+    {
+     "directive": "Default",
+     "luts": 61467,
+     "all_registers": 9600,
+     "wns_ns": -10.092,
+     "fmax_mhz": 85.5,
+     "score": 718672
+    },
+    {
+     "directive": "Explore",
+     "luts": 61458,
+     "all_registers": 9600,
+     "wns_ns": -10.236,
+     "fmax_mhz": 84.5,
+     "score": 727417
+    }
+   ],
+   "score": 718672,
+   "luts": 61467,
+   "fmax_mhz": 85.5,
+   "unused_older_placements": []
+  },
+  {
+   "design": "hw64_cse_deep",
+   "problem": "hw64",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "AltSpreadLogic_high"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 53588,
+     "all_registers": 42470,
+     "wns_ns": -2.062,
+     "fmax_mhz": 273.1,
+     "score": 196239
+    },
+    {
+     "directive": "Default",
+     "luts": 53603,
+     "all_registers": 42518,
+     "wns_ns": -2.056,
+     "fmax_mhz": 273.5,
+     "score": 195973
+    },
+    {
+     "directive": "Explore",
+     "luts": 53595,
+     "all_registers": 42518,
+     "wns_ns": -2.077,
+     "fmax_mhz": 272.0,
+     "score": 197069
+    }
+   ],
+   "score": 196239,
+   "luts": 53588,
+   "fmax_mhz": 273.1,
+   "unused_older_placements": []
+  },
+  {
+   "design": "hw64_cse_skew4",
+   "problem": "hw64",
+   "period_ns": 1.6,
+   "directives": [
+    "Default",
+    "Explore",
+    "AltSpreadLogic_high"
+   ],
+   "runs": [
+    {
+     "directive": "AltSpreadLogic_high",
+     "luts": 55600,
+     "all_registers": 50642,
+     "wns_ns": -1.297,
+     "fmax_mhz": 345.2,
+     "score": 161073
+    },
+    {
+     "directive": "Default",
+     "luts": 55613,
+     "all_registers": 50656,
+     "wns_ns": -1.062,
+     "fmax_mhz": 375.7,
+     "score": 148042
+    },
+    {
+     "directive": "Explore",
+     "luts": 55613,
+     "all_registers": 50656,
+     "wns_ns": -1.089,
+     "fmax_mhz": 371.9,
+     "score": 149543
+    }
+   ],
+   "score": 149543,
+   "luts": 55613,
+   "fmax_mhz": 371.9,
+   "unused_older_placements": []
+  }
+ ]
+}

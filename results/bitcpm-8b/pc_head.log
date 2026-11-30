@@ -1,0 +1,23 @@
+  head_w.bin: 73448 x 4096 int8 (300.8 MB); rows per engine [18360, 18360, 18360, 18368] (4 s)
+  position 24:     1 candidates; bound held on all 73448 rows: True; certified token 59351 == full float32 argmax 59351: True
+  position 25:     1 candidates; bound held on all 73448 rows: True; certified token 3097 == full float32 argmax 3097: True
+  position 26:     1 candidates; bound held on all 73448 rows: True; certified token 1629 == full float32 argmax 1629: True
+  position 27:     1 candidates; bound held on all 73448 rows: True; certified token 18514 == full float32 argmax 18514: True
+  position 28:     3 candidates; bound held on all 73448 rows: True; certified token 6391 == full float32 argmax 6391: True
+  position 29:     1 candidates; bound held on all 73448 rows: True; certified token 1358 == full float32 argmax 1358: True
+  position 30:     2 candidates; bound held on all 73448 rows: True; certified token 2189 == full float32 argmax 2189: True
+  position 31:     1 candidates; bound held on all 73448 rows: True; certified token 1379 == full float32 argmax 1379: True
+  position 32:     9 candidates; bound held on all 73448 rows: True; certified token 3259 == full float32 argmax 3259: True
+  position 33:     2 candidates; bound held on all 73448 rows: True; certified token 3756 == full float32 argmax 3756: True
+  position 34:    10 candidates; bound held on all 73448 rows: True; certified token 2351 == full float32 argmax 2351: True
+  position 35:     2 candidates; bound held on all 73448 rows: True; certified token 5157 == full float32 argmax 5157: True
+  position 36:     1 candidates; bound held on all 73448 rows: True; certified token 1571 == full float32 argmax 1571: True
+  position 37:     2 candidates; bound held on all 73448 rows: True; certified token 2661 == full float32 argmax 2661: True
+  position 38:     2 candidates; bound held on all 73448 rows: True; certified token 59342 == full float32 argmax 59342: True
+  position 39:     5 candidates; bound held on all 73448 rows: True; certified token 1525 == full float32 argmax 1525: True
+  position 40:     4 candidates; bound held on all 73448 rows: True; certified token 59320 == full float32 argmax 59320: True
+  position 41:     2 candidates; bound held on all 73448 rows: True; certified token 59349 == full float32 argmax 59349: True
+  position 42:     3 candidates; bound held on all 73448 rows: True; certified token 59500 == full float32 argmax 59500: True
+  position 43:     4 candidates; bound held on all 73448 rows: True; certified token 59384 == full float32 argmax 59384: True
+  candidates per generated position: median 2, max 10
+HEAD: PASS (94 s)

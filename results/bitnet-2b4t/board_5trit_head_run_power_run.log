@@ -1,0 +1,39 @@
+BitNet b1.58 2B4T, all 30 layers, on 4 engines + the ARM; clock measured 249.993 MHz (built for 250); tick counters agree: yes
+  417 MB of packed ternary weights (5 trits per byte, tern_eng5: 2 tokens per pass) placed in DMA memory as 120 runs; embedding/output layer 657 MB in RAM; SHA-256 of both files checked (12 s)
+  the ARM's part of each token runs in C (step() in modelhost.c)
+  output layer on 4 head engines: 328 MB of int8 rows placed in DMA memory (rows per engine [32064, 32064, 32064, 32064]; SHA-256 checked; 6 s); certified argmax + exact rescore
+  pos  0 token 128000:   26.5 ms (engines  15.7, host C  19.1, rest of the layers   5.3) [2 tokens per pass: half the pair's time]
+  pos  1 token     51:   26.5 ms (engines  15.7, host C  19.1, rest of the layers   5.3) [2 tokens per pass: half the pair's time]
+  pos  2 token    944:   25.1 ms (engines  15.7, host C  19.1, rest of the layers   5.6) [2 tokens per pass: half the pair's time]
+  pos  3 token    661:   25.1 ms (engines  15.7, host C  19.1, rest of the layers   5.6) [2 tokens per pass: half the pair's time]
+  pos  4 token  12035:   26.4 ms (engines  15.8, host C  19.4, rest of the layers   6.5) [2 tokens per pass: half the pair's time]
+  pos  5 token    649:   26.4 ms (engines  15.8, host C  19.4, rest of the layers   6.5) [2 tokens per pass: half the pair's time]
+  pos  6 token   1629:   26.2 ms (engines  15.8, host C  19.1, rest of the layers   6.6) [2 tokens per pass: half the pair's time]
+  pos  7 token  15592:   26.2 ms (engines  15.8, host C  19.1, rest of the layers   6.6) [2 tokens per pass: half the pair's time]
+  pos  8 token    449:   26.4 ms (engines  15.9, host C  19.2, rest of the layers   6.8) [2 tokens per pass: half the pair's time]
+  pos  9 token   4661:   26.4 ms (engines  15.9, host C  19.2, rest of the layers   6.8) [2 tokens per pass: half the pair's time]
+  pos 10 token    912:   40.4 ms (engines  15.7, host C  19.1, rest of the layers  20.9) [2 tokens per pass: half the pair's time]
+  pos 11 token  12842:   40.4 ms (engines  15.7, host C  19.1, rest of the layers  20.9) [2 tokens per pass: half the pair's time]
+  pos 12 token  10939:   27.9 ms (engines  15.8, host C  19.5, rest of the layers   8.0) [2 tokens per pass: half the pair's time]
+  pos 13 token     13:   27.9 ms (engines  15.8, host C  19.5, rest of the layers   8.0) + output layer  46.8 ms -> 1115 [head engines 25.5 ms, 17 candidates; full bf16 argmax same; ARM bf16 112 ms, ARM int8 60 ms same sums] [2 tokens per pass: half the pair's time]
+  pos 14 token   1115:   44.4 ms (engines  31.2, host C  35.6, rest of the layers   8.3) + output layer  31.6 ms -> 374 [head engines 25.6 ms, 12 candidates; full bf16 argmax same; ARM bf16 117 ms, ARM int8 61 ms same sums]
+  pos 15 token    374:   44.6 ms (engines  31.1, host C  35.4, rest of the layers   8.7) + output layer  31.7 ms -> 264 [head engines 25.5 ms, 27 candidates; full bf16 argmax same; ARM bf16 111 ms, ARM int8 60 ms same sums]
+  pos 16 token    264:   46.1 ms (engines  31.2, host C  36.0, rest of the layers   9.5) + output layer  31.7 ms -> 1401 [head engines 25.4 ms, 80 candidates; full bf16 argmax same; ARM bf16 111 ms, ARM int8 61 ms same sums]
+  pos 17 token   1401:   44.9 ms (engines  31.2, host C  35.2, rest of the layers   9.2) + output layer  32.1 ms -> 8331 [head engines 25.9 ms, 62 candidates; full bf16 argmax same; ARM bf16 112 ms, ARM int8 60 ms same sums]
+  pos 18 token   8331:   45.3 ms (engines  31.2, host C  35.5, rest of the layers   9.2) + output layer  32.0 ms -> 304 [head engines 26.0 ms, 5 candidates; full bf16 argmax same; ARM bf16 112 ms, ARM int8 60 ms same sums]
+  pos 19 token    304:   45.0 ms (engines  31.3, host C  35.6, rest of the layers   8.8) + output layer  31.5 ms -> 279 [head engines 25.4 ms, 38 candidates; full bf16 argmax same; ARM bf16 120 ms, ARM int8 61 ms same sums]
+  pos 20 token    279:   45.0 ms (engines  31.4, host C  35.3, rest of the layers   9.2) + output layer  33.0 ms -> 4500 [head engines 26.7 ms, 72 candidates; full bf16 argmax same; ARM bf16 115 ms, ARM int8 60 ms same sums]
+  pos 21 token   4500:   45.1 ms (engines  31.2, host C  35.2, rest of the layers   9.4) + output layer  32.3 ms -> 315 [head engines 26.3 ms, 1 candidates; full bf16 argmax same; ARM bf16 111 ms, ARM int8 60 ms same sums]
+  pos 22 token    315:   45.6 ms (engines  31.2, host C  35.1, rest of the layers   9.9) + output layer  32.5 ms -> 15592 [head engines 26.5 ms, 23 candidates; full bf16 argmax same; ARM bf16 118 ms, ARM int8 61 ms same sums]
+  pos 23 token  15592:   45.4 ms (engines  31.3, host C  35.2, rest of the layers   9.6) + output layer  35.6 ms -> 12035 [head engines 29.4 ms, 16 candidates; full bf16 argmax same; ARM bf16 117 ms, ARM int8 60 ms same sums]
+  pos 24 token  12035:   46.0 ms (engines  31.1, host C  35.0, rest of the layers  10.5) + output layer  31.8 ms -> 13 [head engines 25.7 ms, 12 candidates; full bf16 argmax same; ARM bf16 113 ms, ARM int8 61 ms same sums]
+  pos 25 token     13:   46.1 ms (engines  31.2, host C  35.2, rest of the layers  10.3) + output layer  32.3 ms -> 578 [head engines 26.1 ms, 45 candidates; full bf16 argmax same; ARM bf16 115 ms, ARM int8 60 ms same sums]
+  pos 26 token    578:   46.1 ms (engines  31.4, host C  35.3, rest of the layers  10.2) + output layer  32.9 ms -> 12035 [head engines 25.6 ms, 126 candidates; full bf16 argmax same; ARM bf16 111 ms, ARM int8 61 ms same sums]
+  pos 27 token  12035:   46.5 ms (engines  31.1, host C  35.1, rest of the layers  10.9) + output layer  32.3 ms -> 374 [head engines 26.1 ms, 31 candidates; full bf16 argmax same; ARM bf16 119 ms, ARM int8 61 ms same sums]
+  pos 28 token    374:   47.0 ms (engines  31.3, host C  35.3, rest of the layers  11.1) + output layer  32.3 ms -> 6319 [head engines 26.2 ms, 29 candidates; full bf16 argmax same; ARM bf16 125 ms, ARM int8 61 ms same sums]
+  planted: layer 17 down_proj weight [1380][6909] -1 -> 1 on engine 2, first token again: only that row moved, by exactly 6; restored: identical to the main run
+  planted (output layer): int8 weight [97192][2559] 17 -> -33 on head engine 3: only that row moved, by exactly -1400; restored: identical
+RESULT: prompt 14 tokens, 16 generated: [1115, 374, 264, 1401, 8331, 304, 279, 4500, 315, 15592, 12035, 13, 578, 12035, 374, 6319]
+  per prompt token: 26.45 ms (engines 15.79, host C 19.15); per generated token: 77.8 ms = layers 45.39 (engines 31.23, host C 35.28, rest 9.49) + output layer 32.3 -> 12.86 tokens/s
+  output layer: head engines 26.01 ms (host 26.8), quantise 1.18, certificate 2.37, rescore 0.4; candidates 28 median, 126 max; for comparison on the ARM alone: bf16 114.81 ms, int8 60.51 ms; tokens == full bf16 argmax and ARM sums == FPGA sums: yes
+MODEL BOARD RUN: DONE, hardware checks ok (the PC audit decides)

@@ -1,0 +1,11 @@
+# Corrected design using CSA to parallelize addition
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+s1, k1 = csa(acc, p0, p1)
+s2, k2 = csa(s1, k1, p2)
+s3, k3 = csa(s2, k2, p3)
+
+acc_out = add(s3, k3)

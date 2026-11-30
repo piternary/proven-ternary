@@ -1,0 +1,143 @@
+{
+ "date": "2026-11-21 20:25",
+ "target": "kria",
+ "probe": [
+  "aarch64",
+  "4",
+  "userspace",
+  "1333333",
+  "1.34 1.20 0.77 1/381 7858",
+  "0"
+ ],
+ "reps": 10,
+ "bitnet_commit": "0b341e582afbf9e1011f24744b554c96a3477eb5",
+ "compile": "g++ -O3 -march=native -fopenmp -Istubs -Ibitnet-src/include bench_i2s.cpp bitnet-src/src/ggml-bitnet-mad.cpp -o bench_i2s",
+ "omp": "OMP_WAIT_POLICY=active OMP_PROC_BIND=close",
+ "matrices": {
+  "q_proj": {
+   "R": 2560,
+   "K": 2560,
+   "exact": true,
+   "planted_caught": true,
+   "t1": {
+    "variant": "block_call",
+    "min_us": 2135.3,
+    "median_us": 2165.3
+   },
+   "t4": {
+    "variant": "block_call",
+    "min_us": 535.0,
+    "median_us": 540.5
+   }
+  },
+  "k_proj": {
+   "R": 640,
+   "K": 2560,
+   "exact": true,
+   "planted_caught": true,
+   "t1": {
+    "variant": "block_call",
+    "min_us": 524.4,
+    "median_us": 525.6
+   },
+   "t4": {
+    "variant": "block_call",
+    "min_us": 132.9,
+    "median_us": 134.5
+   }
+  },
+  "v_proj": {
+   "R": 640,
+   "K": 2560,
+   "exact": true,
+   "planted_caught": true,
+   "t1": {
+    "variant": "block_call",
+    "min_us": 524.5,
+    "median_us": 525.6
+   },
+   "t4": {
+    "variant": "block_call",
+    "min_us": 132.9,
+    "median_us": 134.5
+   }
+  },
+  "o_proj": {
+   "R": 2560,
+   "K": 2560,
+   "exact": true,
+   "planted_caught": true,
+   "t1": {
+    "variant": "block_call",
+    "min_us": 2136.1,
+    "median_us": 2165.3
+   },
+   "t4": {
+    "variant": "block_call",
+    "min_us": 534.7,
+    "median_us": 542.4
+   }
+  },
+  "gate_proj": {
+   "R": 6912,
+   "K": 2560,
+   "exact": true,
+   "planted_caught": true,
+   "t1": {
+    "variant": "block_call",
+    "min_us": 5828.5,
+    "median_us": 5856.8
+   },
+   "t4": {
+    "variant": "block_call",
+    "min_us": 1454.9,
+    "median_us": 1483.2
+   }
+  },
+  "up_proj": {
+   "R": 6912,
+   "K": 2560,
+   "exact": true,
+   "planted_caught": true,
+   "t1": {
+    "variant": "block_call",
+    "min_us": 5829.4,
+    "median_us": 5858.3
+   },
+   "t4": {
+    "variant": "block_call",
+    "min_us": 1453.9,
+    "median_us": 1471.3
+   }
+  },
+  "down_proj": {
+   "R": 2560,
+   "K": 6912,
+   "exact": true,
+   "planted_caught": true,
+   "t1": {
+    "variant": "block_call",
+    "min_us": 5799.0,
+    "median_us": 5831.9
+   },
+   "t4": {
+    "variant": "block_call",
+    "min_us": 1448.2,
+    "median_us": 1474.9
+   }
+  }
+ },
+ "layer_per_token": {
+  "1": {
+   "min_us": 22777.2,
+   "median_us": 22928.8
+  },
+  "4": {
+   "min_us": 5692.5,
+   "median_us": 5781.3
+  }
+ },
+ "cores": 4,
+ "exact": true,
+ "seconds": 88
+}

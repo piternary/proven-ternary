@@ -1,0 +1,25 @@
+# Improved design using csa to compress three values
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Compress p0 and p1 into s1 and k1
+s1, k1 = csa(p0, p1, 0)
+
+# Compress p2 and p3 into s2 and k2
+s2, k2 = csa(p2, p3, 0)
+
+# Compress s1 and s2 into s3 and k3
+s3, k3 = csa(s1, s2, 0)
+
+# Compress k1 and k2 into s4 and k4
+s4, k4 = csa(k1, k2, 0)
+
+# Add the compressed sums with the accumulator
+r1 = add(acc, s3)
+r2 = add(r1, k3)
+r3 = add(r2, s4)
+r4 = add(r3, k4)
+
+acc_out = r4

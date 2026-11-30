@@ -1,0 +1,105 @@
+At W=2,4, ah=1 trit. block0 = add(lo(ah,4), c) where lo(ah,4) = 1 trit (only 1 trit). Result = 2 trits. But then join with block1, block2 → 4+4+4 = 12 trits! Wrong total width. At W=2, A-(W+3) = 1. We need h0 to be 1 trit. But join gives 12.
+
+So the join logic is wrong for small ah. Ugh.
+
+The block widths must adapt to ah's actual width. Since we can't, this doesn't work at W=2,4.
+
+Hmm. Unless I use block sizes based on `A-W-3` divided by 3... no division.
+
+I think I need to accept: multi-block only works when I know ah is large. At W=2,4 it's tiny.
+
+Alternative: use block sizes of `(A-W-3) / 3`... no.
+
+Alternative: use `lo(ah, W)` blocks. At W=6: 6-trit each, 2 blocks (ah=12). At W=4: ah=1, lo(ah,4) = 1, hi = 0. So blocks of size W=4, but ah is 1. The result of lo(ah,4) is 1 trit (only 1 available). Then h0 = lo(ah,4) = ... hmm.
+
+Wait, lo(v, n) returns n trits (padded to n). So lo(ah, 4) at W=4 where ah=1 → still 4 trits (1 real + 3 zeros? or 4 zeros? hmm actually only 1 real trit so 4 trits with top 3 = 0). Then h0 = join(lo(ah,4), hi(ah,4)) — hi(ah,4) is empty (0 trits since 1-4 = -3). So h0 = lo(ah,4) = 4 trits. But we need 1 trit. Wrong width.
+
+Hmm.
+
+OK let me try a completely different tactic: just do a plain 6-stage pipeline with the current acc-add, and ALSO slightly reduce area somewhere. Maybe the extra reg helps timing marginally.
+
+Actually wait. What if the answer is simpler: use `sel` with the FULL acc+row sum at depth 4 to precompute, then just select?
+
+Structure:
+- Depth 4: al+t full add (9-step). Precompute ah+1, ah-1 (12-step ripples, parallel).
+- Depth 5: sel(c0r, ahm5, ah5, ahp5) — 1 step.
+
+Critical = max(9 (depth 4 al+t), 12 (depth 4 ahm/ahp ripples)) + 1 (depth 5) = 13. WORSE than current 12!
+
+Because the ahm/ahp ripples move to depth 4 (12-step) and combine with 1-step sel = 13.
+
+No good.
+
+Alternative: precompute ah±1 at depth 3 (before ah_4). Then reg to depth 4. Then at depth 4, sel with c0r. But c0r is at depth 5 (from depth 4 al+t). So can't sel at depth 4.
+
+Hmm.
+
+OK let me just accept that this problem is hard and submit SOMETHING. Given the user's explicit suggestion, let me implement a 3-block carry-select for the final add, using block sizes that work at W=6, and hope the W=2,4 cases are handled by the prover (even if suboptimal, correctness matters most).
+
+Actually here's an idea: use block sizes based on `A - W - 3` MINUS a value so it's small enough. E.g., block size = `A - W - 3 - 8`. At W=6: 12-8 = 4. At W=2: 1-8 = -7. Negative.
+
+Or block size = `A - W - 3 - 3` = `A-W-6`. At W=6: 6. At W=2: 6-6 = 0. block size 0 → lo(v, 0) = 0 trits, hi(v, 0) = all.
+
+If block size = 0 at W=2, then... degenerate but maybe OK.
+
+Actually `lo(ah, 0)` = 0 trits (empty). `hi(ah, 0)` = ah (full). So block0 is empty, block1 is ah. Then depth 5 = block1 ripple = ah. At W=2: 1-step. OK.
+
+But the code structure has 3 blocks. With sizes 0, 0, all:
+- block0 = lo(ah, 0) = empty. add(empty, c0r) = ? Maybe just c0r.
+- block1 = lo(hi(ah, 0), 0) = lo(ah, 0) = empty.
+- block2 = hi(ah, 0) = ah.
+
+Then block0 produces carry (c0r ripple through empty = c0r). block1 adds empty + carry = carry. block2 adds ah + carry. Final = join(empty, join(empty, block2))... 
+
+Hmm. Actually the total is: bits 0..0 of result come from block0 (nothing = 0), bit 0..0 of block1 (0), then block2 = ah + carry. Joined: block0 (0 bits) + block1 (0 bits) + block2. block2 at bit 0. Hmm block0 size 0 means it's at bit 0, output 0 trits. block1 size 0 too. block2 = ah + carry. Join of empty, empty, block2 = block2. But block2 = add(ah, carry) which is 2 trits (ah=1, +carry). Correct!
+
+OK so with block size = `A-W-6`, at W=2: size 0, resulting in block2 = ah + carry. Works!
+
+Let me verify at W=6: size = A-W-6 = 21-6-6 = 9. Lo=9, hi=3. B0 = 9-trit add. B1 = 3-trit add. Depth = max(9, 3) + 1 = 10. Worse than 12 slightly. Hmm.
+
+Or block size = `A-W-9`: at W=6: 6. At W=2: -3. Negative.
+`A-W-6`: at W=6: 9. Bad split.
+`A-W-7`: at W=6: 8. At W=2: -1. Negative.
+
+Hmm.
+
+`W-1`: at W=6: 5. At W=4: 3. At W=2: 1. Lo=5, hi=7 at W=6. But hi=7 at W=6 is 7-trit ripple. Depth = max(5, 7) + 1 = 8. At W=4: lo(ah,3)=1, hi(ah,3)=empty. At W=2: lo(ah,1)=1, hi=empty. 
+
+`W-2`: at W=6: 4. At W=4: 2. At W=2: 0. lo=4, hi=8 at W=6. Depth = max(4, 8) + 1 = 9. At W=4: lo(ah,2)=1, hi=empty. At W=2: lo(ah,0)=empty, hi=ah.
+
+`W-3`: at W=6: 3. At W=4: 1. At W=2: -1. Negative at W=2. Bad.
+
+`W-2` gives depth 9 at W=6. Meh (vs 12, only 1.33x).
+
+`W-1` gives depth 8. Better.
+At W=4: lo(ah,3) where ah=1 → 1 trit. hi(ah,3) = empty. Block1 = add(empty, 0) = 0 (or empty). sel → 0. Result = block0 = lo(ah,3) + c = 1+1 = 2 trits. Then h0 = join(2-trit, 0) = 2 trits. But we need ah width = 1. So h0 = 2 trits, but should be 1. Extra trit!
+
+Wait — at W=4, A=8, A-(W+3) = 1. So h0 should be 1 trit. But my block0 gives 2 trits (ah + c). Wrong.
+
+Hmm. Let me reconsider. block0 = add(lo(ah, W-1), c0r). At W=4: lo(ah,3) = 1 trit. add(1, c) = 2 trits. But block0 represents bits 0..(W-2) = 0..2 of the result. It gives 2 trits but represents 3 bits. Hmm padding.
+
+Then block1 represents bits (W-1)..(W-1 + W-1) = 3..5. And block2 represents 6... At W=4 with ah=1, block0 has bits 0-2 (3 bits), but actual ah only occupies bit 0. So block0 correctly produces 1 trit + carry. But it's output as 2 trits. To align with the 3-bit block, it should be `lo(result, W-1)` = lo(result, 3) = 3 trits (2 real + 1 pad). Then `hi(result, 3)` = empty.
+
+Ugh, if I do `lo(add(lo(ah, W-1), c), W-1)`, that gives W-1 trits padded. At W=4: 3 trits. Then block0 output is 3 trits. That matches the block width. Good.
+
+But then at W=6: block0 = lo(5-trit add, 5) = 5 trits. Good.
+
+Then join(block0, block1sel, block2sel) gives total of 5 + 5 + 5 = 15 trits at W=6. But we need A-(W+3) = 12 trits. 15 ≠ 12. Wrong!
+
+Hmm, because block sizes are W-1 = 5 but the total ah is 12, so 3 blocks of 5 = 15 > 12. Need to truncate.
+
+If I truncate: h0 = lo(join(...), A-(W+3)) = lo(15-trit, 12) = 12 trits. OK.
+
+At W=4: block sizes = 3, 3, 3 = 9. lo(9, A-W-3=1) = 1 trit. But we LOST information! block0 = 3 trits (from ah=1) which are bits 0..2. lo 1 = bit 0 (with bit 1,2 truncated). But ah + c can carry to bit 1 (since ah=±1, c=±1, sum=±2 which needs 2 trits). So truncating to 1 trit loses bit 1. WRONG.
+
+Argh. The problem is that A-(W+3)=1 but ah+c can be 2 trits.
+
+Hmm. But "Each result fits in A trits; extra top trits are dropped." So acc_out is A trits. At W=4, A=8: acc_out is 8 trits. h0 is bits 7..7 (since al is 7 trits 0..6). Wait A-(W+3) = 8-7 = 1, so bit 7. h0 should be 1 trit, bit 7 of the sum. The sum is acc (8 trits) + t (7 trits, at bits 0..6). Sum fits in 8 trits. bit 7 = sign.
+
+Actually the al+t add gives 7-trit lo (bits 0..6) + carry (bit 7). Then ah is bit 7 of acc + carry = bit 7 of sum. ah = 1 trit (bit 7 of acc). Adding carry gives bit 7 of sum (1 trit). So h0 = 1 trit is CORRECT — the overflow is dropped by "extra top trits are dropped".
+
+Wait but adding 1-trit ah (bit 7) + 1-trit carry can give 2 trits (bits 7 and 8). Bit 8 is overflow, dropped. So h0 = lo(add(ah, carry), 1) = bit 7. OK 1 trit.
+
+So h0 = 1 trit is correct at W=4. My block0 giving 2 trits (bits 0 and 1 of ah+c) — bit 0 is bit 7 of sum, bit 1 is bit 8 (dropped). So truncating to 1 trit (bit 0) is correct.
+
+OK so we DO want to truncate h0 to A-(W+3) = 1 trit at W=4. And at W=6 to 12 trits. So `hh0 = lo(h0_full, A-(W+3))`. Yes, as the original code does:

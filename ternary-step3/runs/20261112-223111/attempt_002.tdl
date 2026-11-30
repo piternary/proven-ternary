@@ -1,0 +1,181 @@
+# Hard-wired BitNet layer, with shared signed lane-groups reused across rows.
+nx1 = neg(x1)
+nx2 = neg(x2)
+nx3 = neg(x3)
+nx4 = neg(x4)
+nx5 = neg(x5)
+nx6 = neg(x6)
+nx7 = neg(x7)
+nx8 = neg(x8)
+nx9 = neg(x9)
+nx10 = neg(x10)
+nx11 = neg(x11)
+nx12 = neg(x12)
+nx13 = neg(x13)
+nx14 = neg(x14)
+nx15 = neg(x15)
+
+# shared positive groups
+g19 = add(x1, x9)
+g24 = add(x2, nx4)
+g38 = add(x3, nx8)
+g513 = add(x5, x13)
+g911 = add(x9, x11)
+g78 = add(x7, x8)
+g610 = add(x6, x10)
+g01 = add(x0, x1)
+g014 = add(x0, x14)
+g1314 = add(x13, x14)
+g36 = add(x3, x6)
+g67 = add(x6, x7)
+
+# shared negated groups
+n19 = neg(g19)
+n24 = neg(g24)
+n38 = neg(g38)
+n911 = neg(g911)
+n78 = neg(g78)
+n610 = neg(g610)
+n01 = neg(g01)
+n014 = neg(g014)
+n1314 = neg(g1314)
+
+# row 0: -3 -5 -9 +12
+r0a = add(nx3, nx5)
+r0b = add(nx9, x12)
+r0s = add(r0a, r0b)
+acc_out0 = add(acc0, r0s)
+
+# row 1: +1 +5 +9 +13
+r1s = add(g19, g513)
+acc_out1 = add(acc1, r1s)
+
+# row 2: +2 -3 -4 +5 -8 -10 -12 +13 +15
+r2a = add(g24, n38)
+r2b = add(g513, nx10)
+r2c = add(nx12, x15)
+r2d = add(r2a, r2b)
+r2s = add(r2d, r2c)
+acc_out2 = add(acc2, r2s)
+
+# row 3: -1 -2 -5 -6 -7 +8 -9 -10
+r3a = add(n19, n610)
+r3b = add(nx2, nx5)
+r3c = add(nx7, x8)
+r3d = add(r3a, r3b)
+r3s = add(r3d, r3c)
+acc_out3 = add(acc3, r3s)
+
+# row 4: +1 +2 -4 -9 +10 -11 +12 -13
+r4a = add(g24, x1)
+r4b = add(n911, x10)
+r4c = add(x12, nx13)
+r4d = add(r4a, r4b)
+r4s = add(r4d, r4c)
+acc_out4 = add(acc4, r4s)
+
+# row 5: +1 -4 +5 -7 -9 +10 -11 +13 -15
+r5a = add(g513, n911)
+r5b = add(x1, nx4)
+r5c = add(nx7, x10)
+r5d = add(r5a, r5b)
+r5e = add(r5c, nx15)
+r5s = add(r5d, r5e)
+acc_out5 = add(acc5, r5s)
+
+# row 6: -2 -3 -6 +7 -8 -9 -10 +11 +12 +14 -15
+r6a = add(n38, n610)
+r6b = add(x12, x14)
+r6c = add(r6b, nx2)
+r6d = add(x7, nx9)
+r6e = add(x11, nx15)
+r6f = add(r6a, r6c)
+r6g = add(r6d, r6e)
+r6s = add(r6f, r6g)
+acc_out6 = add(acc6, r6s)
+
+# row 7: +0 +1 +2 -4 +6 +8 -9 -11 +13 +15
+r7a = add(g24, n911)
+r7b = add(g01, x6)
+r7c = add(x8, x13)
+r7d = add(r7a, r7b)
+r7e = add(r7c, x15)
+r7s = add(r7d, r7e)
+acc_out7 = add(acc7, r7s)
+
+# row 8: -2 -3 +4 +5 -6 -8 +9 -12 +13 -14
+r8a = add(n24, n38)
+r8b = add(x5, nx6)
+r8c = add(x9, nx12)
+r8d = add(x13, nx14)
+r8e = add(r8a, r8b)
+r8f = add(r8c, r8d)
+r8s = add(r8e, r8f)
+acc_out8 = add(acc8, r8s)
+
+# row 9: -0 -2 +4 +7 +8 -9 +10 +12 -14
+r9a = add(n24, g78)
+r9b = add(n014, nx9)
+r9c = add(x10, x12)
+r9d = add(r9a, r9b)
+r9s = add(r9d, r9c)
+acc_out9 = add(acc9, r9s)
+
+# row 10: +0 -1 +2 +3 -5 +6 +7 -8 +9 -10 -11 +13 +14
+r10t = add(x2, x3)
+r10a = add(r10t, g67)
+r10b = add(g1314, x0)
+r10c = add(nx1, nx5)
+r10d = add(nx8, x9)
+r10e = add(nx10, nx11)
+r10f = add(r10a, r10b)
+r10g = add(r10c, r10d)
+r10h = add(r10f, r10g)
+r10s = add(r10h, r10e)
+acc_out10 = add(acc10, r10s)
+
+# row 11: -1 +2 -4 +6 +7 -8 -9 +11 +13 +14
+r11a = add(g24, g67)
+r11b = add(g1314, nx1)
+r11c = add(nx8, nx9)
+r11d = add(r11a, r11b)
+r11e = add(r11c, x11)
+r11s = add(r11d, r11e)
+acc_out11 = add(acc11, r11s)
+
+# row 12: +1 -5 +7 -8 +9 +11 -12 -13 -14 +15
+r12a = add(g911, n1314)
+r12b = add(x1, nx5)
+r12c = add(x7, nx8)
+r12d = add(nx12, x15)
+r12e = add(r12a, r12b)
+r12f = add(r12c, r12d)
+r12s = add(r12e, r12f)
+acc_out12 = add(acc12, r12s)
+
+# row 13: +2 +3 -4 +6 +7 +8 -9 -11 -12 +14 -15
+r13a = add(g24, g78)
+r13b = add(n911, g36)
+r13c = add(nx12, x14)
+r13d = add(r13a, r13b)
+r13e = add(r13c, nx15)
+r13s = add(r13d, r13e)
+acc_out13 = add(acc13, r13s)
+
+# row 14: -0 -1 +2 +3 -4 +6 -7 -8 -9 +11 +14 -15
+r14a = add(g24, n01)
+r14b = add(g36, n78)
+r14c = add(nx9, x11)
+r14d = add(x14, nx15)
+r14e = add(r14a, r14b)
+r14f = add(r14c, r14d)
+r14s = add(r14e, r14f)
+acc_out14 = add(acc14, r14s)
+
+# row 15: +0 +2 +3 -4 -6 +7 -9 +14
+r15a = add(g24, g014)
+r15b = add(x3, nx6)
+r15c = add(x7, nx9)
+r15d = add(r15a, r15b)
+r15s = add(r15d, r15c)
+acc_out15 = add(acc15, r15s)

@@ -1,0 +1,298 @@
+{
+ "design": "hw16_cse_skew4",
+ "problem": "hw16",
+ "app": "ternary-hw16",
+ "built": "2026-11-18 11:52",
+ "host": "kria",
+ "date": "2026-11-23 11:47",
+ "check": true,
+ "planted_caught": true,
+ "sweep": [
+  {
+   "target": 360,
+   "actual": 360.0,
+   "measured": 360.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.6 C, temp1_remote_temp 25.0 C, temp2_pl_temp 22.9 C"
+  },
+  {
+   "target": 370,
+   "actual": 370.0,
+   "measured": 370.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.3 C, temp1_remote_temp 24.7 C, temp2_pl_temp 23.0 C"
+  },
+  {
+   "target": 380,
+   "actual": 380.0,
+   "measured": 380.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.3 C, temp1_remote_temp 24.2 C, temp2_pl_temp 23.3 C"
+  },
+  {
+   "target": 390,
+   "actual": 390.0,
+   "measured": 390.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.7 C, temp1_remote_temp 25.2 C, temp2_pl_temp 23.2 C"
+  },
+  {
+   "target": 400,
+   "actual": 400.0,
+   "measured": 400.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.3 C, temp1_remote_temp 24.4 C, temp2_pl_temp 22.6 C"
+  },
+  {
+   "target": 410,
+   "actual": 410.0,
+   "measured": 410.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.8 C, temp1_remote_temp 25.1 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 420,
+   "actual": 420.0,
+   "measured": 420.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.5 C, temp1_remote_temp 23.7 C, temp2_pl_temp 23.2 C"
+  },
+  {
+   "target": 430,
+   "actual": 430.0,
+   "measured": 430.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 25.3 C, temp1_remote_temp 24.7 C, temp2_pl_temp 23.4 C"
+  },
+  {
+   "target": 440,
+   "actual": 440.0,
+   "measured": 440.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.0 C, temp1_remote_temp 23.9 C, temp2_pl_temp 23.4 C"
+  },
+  {
+   "target": 450,
+   "actual": 450.0,
+   "measured": 450.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.7 C, temp1_remote_temp 24.1 C, temp2_pl_temp 22.9 C"
+  },
+  {
+   "target": 460,
+   "actual": 460.0,
+   "measured": 460.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.6 C, temp1_remote_temp 25.0 C, temp2_pl_temp 23.2 C"
+  },
+  {
+   "target": 470,
+   "actual": 470.0,
+   "measured": 470.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.1 C, temp1_remote_temp 24.3 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 480,
+   "actual": 480.0,
+   "measured": 480.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.9 C, temp1_remote_temp 23.7 C, temp2_pl_temp 22.9 C"
+  },
+  {
+   "target": 490,
+   "actual": 490.0,
+   "measured": 490.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.3 C, temp1_remote_temp 24.8 C, temp2_pl_temp 23.5 C"
+  },
+  {
+   "target": 500,
+   "actual": 500.0,
+   "measured": 500.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.3 C, temp1_remote_temp 23.6 C, temp2_pl_temp 23.3 C"
+  },
+  {
+   "target": 510,
+   "actual": 510.0,
+   "measured": 510.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.7 C, temp1_remote_temp 24.6 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 520,
+   "actual": 520.0,
+   "measured": 520.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 25.3 C, temp1_remote_temp 25.0 C, temp2_pl_temp 23.2 C"
+  },
+  {
+   "target": 530,
+   "actual": 530.0,
+   "measured": 530.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.6 C, temp1_remote_temp 24.6 C, temp2_pl_temp 23.0 C"
+  },
+  {
+   "target": 540,
+   "actual": 540.0,
+   "measured": 540.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.6 C, temp1_remote_temp 25.3 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 550,
+   "actual": 550.0,
+   "measured": 550.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.4 C, temp1_remote_temp 23.7 C, temp2_pl_temp 22.8 C"
+  },
+  {
+   "target": 560,
+   "actual": 560.0,
+   "measured": 560.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.4 C, temp1_remote_temp 24.0 C, temp2_pl_temp 23.7 C"
+  },
+  {
+   "target": 570,
+   "actual": 570.0,
+   "measured": 570.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.5 C, temp1_remote_temp 24.4 C, temp2_pl_temp 23.3 C"
+  },
+  {
+   "target": 580,
+   "actual": 580.0,
+   "measured": 580.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.6 C, temp1_remote_temp 23.8 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 590,
+   "actual": 590.0,
+   "measured": 590.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.8 C, temp1_remote_temp 25.2 C, temp2_pl_temp 23.5 C"
+  },
+  {
+   "target": 600,
+   "actual": 600.0,
+   "measured": 600.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.4 C, temp1_remote_temp 24.2 C, temp2_pl_temp 22.9 C"
+  },
+  {
+   "target": 610,
+   "actual": 610.0,
+   "measured": 610.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.5 C, temp1_remote_temp 24.9 C, temp2_pl_temp 23.4 C"
+  },
+  {
+   "target": 620,
+   "actual": 620.0,
+   "measured": 620.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.8 C, temp1_remote_temp 24.9 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 630,
+   "actual": 630.0,
+   "measured": 630.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 25.6 C, temp1_remote_temp 24.8 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 640,
+   "actual": 640.0,
+   "measured": 640.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.1 C, temp1_remote_temp 23.5 C, temp2_pl_temp 23.4 C"
+  },
+  {
+   "target": 650,
+   "actual": 650.0,
+   "measured": 650.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.3 C, temp1_remote_temp 25.4 C, temp2_pl_temp 23.3 C"
+  },
+  {
+   "target": 660,
+   "actual": 660.0,
+   "measured": 660.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.9 C, temp1_remote_temp 23.8 C, temp2_pl_temp 23.4 C"
+  },
+  {
+   "target": 670,
+   "actual": 670.0,
+   "measured": 670.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 23.5 C, temp1_remote_temp 24.0 C, temp2_pl_temp 23.5 C"
+  },
+  {
+   "target": 680,
+   "actual": 680.0,
+   "measured": 680.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 25.2 C, temp1_remote_temp 25.0 C, temp2_pl_temp 23.1 C"
+  },
+  {
+   "target": 690,
+   "actual": 690.0,
+   "measured": 690.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 25.0 C, temp1_remote_temp 25.0 C, temp2_pl_temp 23.6 C"
+  },
+  {
+   "target": 700,
+   "actual": 700.0,
+   "measured": 700.0,
+   "short_ok": true,
+   "long_ok": true,
+   "temps": "temp0_ps_temp 24.6 C, temp1_remote_temp 24.5 C, temp2_pl_temp 23.2 C"
+  }
+ ],
+ "fmax_board": 700.0,
+ "first_failure": null,
+ "predicted_mhz": 454.5454545454545,
+ "sweep_lo": 360,
+ "max_temp_c": 25.6,
+ "ok": true
+}

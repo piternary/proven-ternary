@@ -1,0 +1,168 @@
+# BitNet b1.58 2B4T layer-0 q_proj, 16x16 slice, hard-wired.
+# Shared signed lane groups between rows, then csa compression and add with acc.
+
+nx0 = neg(x0)
+nx1 = neg(x1)
+nx2 = neg(x2)
+nx3 = neg(x3)
+nx4 = neg(x4)
+nx5 = neg(x5)
+nx6 = neg(x6)
+nx7 = neg(x7)
+nx8 = neg(x8)
+nx9 = neg(x9)
+nx10 = neg(x10)
+nx11 = neg(x11)
+nx12 = neg(x12)
+nx13 = neg(x13)
+nx14 = neg(x14)
+nx15 = neg(x15)
+
+# Shared partial sums
+w1 = add(nx4, nx9)                 # -x4 - x9
+b = add(x1, nx11)                  # x1 - x11
+d1, d2 = csa(x2, x6, x14)
+d = add(d1, d2)                    # x2 + x6 + x14
+g01, g02 = csa(nx8, nx9, x11)
+g0 = add(g01, g02)                 # -x8 - x9 + x11
+q = add(nx3, x12)                  # -x3 + x12
+n26 = add(nx2, nx6)                # -x2 - x6
+v1, v2 = csa(nx7, x8, nx10)
+v = add(v1, v2)                    # -x7 + x8 - x10
+p02 = add(x0, x2)                  # x0 + x2
+g35 = add(x3, nx5)                 # x3 - x5
+g1 = add(x5, x13)                  # x5 + x13
+m = add(nx5, nx9)                  # -x5 - x9
+r414 = add(x4, nx14)               # x4 - x14
+k = add(x8, nx9)                   # x8 - x9
+n14 = add(nx1, nx4)                # -x1 - x4
+r715 = add(nx7, nx15)              # -x7 - x15
+s713 = add(x7, x13)                # x7 + x13
+g78 = add(x7, x8)                  # x7 + x8
+t1012 = add(x10, x12)              # x10 + x12
+
+sc1, sc2 = csa(nx3, x5, nx8)
+sc3, sc4 = csa(sc1, sc2, nx12)
+sc5, sc6 = csa(sc3, sc4, x13)
+sc = add(sc5, sc6)                 # -x3 + x5 - x8 - x12 + x13
+
+np02 = neg(p02)
+ng1 = neg(g1)
+nk = neg(k)
+
+# Row 0: -x3 -x5 -x9 +x12
+r0_sum = add(q, m)
+
+# Row 1: +x1 +x5 +x9 +x13
+r1_a, r1_b = csa(g1, x1, x9)
+r1_sum = add(r1_a, r1_b)
+
+# Row 2: +x2 -x3 -x4 +x5 -x8 -x10 -x12 +x13 +x15
+r2_a, r2_b = csa(sc, x2, nx4)
+r2_c, r2_d = csa(r2_a, r2_b, nx10)
+r2_e, r2_f = csa(r2_c, r2_d, x15)
+r2_sum = add(r2_e, r2_f)
+
+# Row 3: -x1 -x2 -x5 -x6 -x7 +x8 -x9 -x10
+r3_a, r3_b = csa(n26, m, v)
+r3_c, r3_d = csa(r3_a, r3_b, nx1)
+r3_sum = add(r3_c, r3_d)
+
+# Row 4: +x1 +x2 -x4 -x9 +x10 -x11 +x12 -x13
+r4_a, r4_b = csa(w1, b, t1012)
+r4_c, r4_d = csa(r4_a, r4_b, x2)
+r4_e, r4_f = csa(r4_c, r4_d, nx13)
+r4_sum = add(r4_e, r4_f)
+
+# Row 5: +x1 -x4 +x5 -x7 -x9 +x10 -x11 +x13 -x15
+r5_a, r5_b = csa(w1, b, g1)
+r5_c, r5_d = csa(r5_a, r5_b, r715)
+r5_e, r5_f = csa(r5_c, r5_d, x10)
+r5_sum = add(r5_e, r5_f)
+
+# Row 6: -x2 -x3 -x6 +x7 -x8 -x9 -x10 +x11 +x12 +x14 -x15
+r6_a, r6_b = csa(g0, q, n26)
+r6_c, r6_d = csa(r6_a, r6_b, x7)
+r6_e, r6_f = csa(r6_c, r6_d, nx10)
+r6_g, r6_h = csa(r6_e, r6_f, x14)
+r6_i, r6_j = csa(r6_g, r6_h, nx15)
+r6_sum = add(r6_i, r6_j)
+
+# Row 7: +x0 +x1 +x2 -x4 +x6 +x8 -x9 -x11 +x13 +x15
+r7_a, r7_b = csa(w1, b, p02)
+r7_c, r7_d = csa(r7_a, r7_b, x6)
+r7_e, r7_f = csa(r7_c, r7_d, x8)
+r7_g, r7_h = csa(r7_e, r7_f, x13)
+r7_i, r7_j = csa(r7_g, r7_h, x15)
+r7_sum = add(r7_i, r7_j)
+
+# Row 8: -x2 -x3 +x4 +x5 -x6 -x8 +x9 -x12 +x13 -x14
+r8_a, r8_b = csa(sc, n26, r414)
+r8_c, r8_d = csa(r8_a, r8_b, x9)
+r8_sum = add(r8_c, r8_d)
+
+# Row 9: -x0 -x2 +x4 +x7 +x8 -x9 +x10 +x12 -x14
+r9_a, r9_b = csa(np02, g78, r414)
+r9_c, r9_d = csa(r9_a, r9_b, t1012)
+r9_e, r9_f = csa(r9_c, r9_d, nx9)
+r9_sum = add(r9_e, r9_f)
+
+# Row 10: +x0 -x1 +x2 +x3 -x5 +x6 +x7 -x8 +x9 -x10 -x11 +x13 +x14
+r10_a, r10_b = csa(d, s713, g35)
+r10_c, r10_d = csa(r10_a, r10_b, x0)
+r10_e, r10_f = csa(r10_c, r10_d, nx1)
+r10_g, r10_h = csa(r10_e, r10_f, nx8)
+r10_i, r10_j = csa(r10_g, r10_h, x9)
+r10_k, r10_l = csa(r10_i, r10_j, nx10)
+r10_m, r10_n = csa(r10_k, r10_l, nx11)
+r10_sum = add(r10_m, r10_n)
+
+# Row 11: -x1 +x2 -x4 +x6 +x7 -x8 -x9 +x11 +x13 +x14
+r11_a, r11_b = csa(g0, d, n14)
+r11_c, r11_d = csa(r11_a, r11_b, s713)
+r11_sum = add(r11_c, r11_d)
+
+# Row 12: +x1 -x5 +x7 -x8 +x9 -x11 -x12 -x13 +x14 +x15
+r12_a, r12_b = csa(b, ng1, nk)
+r12_c, r12_d = csa(r12_a, r12_b, x7)
+r12_e, r12_f = csa(r12_c, r12_d, nx12)
+r12_g, r12_h = csa(r12_e, r12_f, x14)
+r12_i, r12_j = csa(r12_g, r12_h, x15)
+r12_sum = add(r12_i, r12_j)
+
+# Row 13: +x2 +x3 -x4 +x6 +x7 +x8 -x9 -x11 -x12 +x14 -x15
+r13_a, r13_b = csa(d, w1, g78)
+r13_c, r13_d = csa(r13_a, r13_b, x3)
+r13_e, r13_f = csa(r13_c, r13_d, nx11)
+r13_g, r13_h = csa(r13_e, r13_f, nx12)
+r13_i, r13_j = csa(r13_g, r13_h, nx15)
+r13_sum = add(r13_i, r13_j)
+
+# Row 14: -x0 -x1 +x2 +x3 -x4 +x6 -x7 -x8 -x9 +x11 +x14 -x15
+r14_a, r14_b = csa(g0, d, n14)
+r14_c, r14_d = csa(r14_a, r14_b, r715)
+r14_e, r14_f = csa(r14_c, r14_d, nx0)
+r14_g, r14_h = csa(r14_e, r14_f, x3)
+r14_sum = add(r14_g, r14_h)
+
+# Row 15: +x0 +x2 +x3 -x5 -x7 +x8 -x10 +x14
+r15_a, r15_b = csa(p02, g35, v)
+r15_c, r15_d = csa(r15_a, r15_b, x14)
+r15_sum = add(r15_c, r15_d)
+
+acc_out0 = add(acc0, r0_sum)
+acc_out1 = add(acc1, r1_sum)
+acc_out2 = add(acc2, r2_sum)
+acc_out3 = add(acc3, r3_sum)
+acc_out4 = add(acc4, r4_sum)
+acc_out5 = add(acc5, r5_sum)
+acc_out6 = add(acc6, r6_sum)
+acc_out7 = add(acc7, r7_sum)
+acc_out8 = add(acc8, r8_sum)
+acc_out9 = add(acc9, r9_sum)
+acc_out10 = add(acc10, r10_sum)
+acc_out11 = add(acc11, r11_sum)
+acc_out12 = add(acc12, r12_sum)
+acc_out13 = add(acc13, r13_sum)
+acc_out14 = add(acc14, r14_sum)
+acc_out15 = add(acc15, r15_sum)

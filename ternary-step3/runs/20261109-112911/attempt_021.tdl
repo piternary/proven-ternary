@@ -1,0 +1,51 @@
+# Improved dot16 using a carry-save adder (CSA) tree
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+p4 = mul(w4, x4)
+p5 = mul(w5, x5)
+p6 = mul(w6, x6)
+p7 = mul(w7, x7)
+p8 = mul(w8, x8)
+p9 = mul(w9, x9)
+p10 = mul(w10, x10)
+p11 = mul(w11, x11)
+p12 = mul(w12, x12)
+p13 = mul(w13, x13)
+p14 = mul(w14, x14)
+p15 = mul(w15, x15)
+
+# CSA tree for the lower half
+s0, k0 = csa(p0, p1)
+s1, k1 = csa(p2, p3)
+s2, k2 = csa(p4, p5)
+s3, k3 = csa(p6, p7)
+
+# CSA tree for the higher half
+s4, k4 = csa(p8, p9)
+s5, k5 = csa(p10, p11)
+s6, k6 = csa(p12, p13)
+s7, k7 = csa(p14, p15)
+
+# CSA tree for the sum of lower half
+s8, k8 = csa(s0, s1)
+s9, k9 = csa(s2, s3)
+s10, k10 = csa(s4, s5)
+s11, k11 = csa(s6, s7)
+
+# CSA tree for the sum of higher half
+s12, k12 = csa(s8, s9)
+s13, k13 = csa(s10, s11)
+s14, k14 = csa(s12, s13)
+
+# Final CSA to combine the two halves
+s_final, k_final = csa(s14, k14)
+
+# Add k_final to the running sum and take the lower A trits
+r = add(acc, k_final)
+t = lo(r, A)
+
+# Add the result to the sum of the lower half
+r_final = add(t, s_final)
+acc_out = lo(r_final, A)

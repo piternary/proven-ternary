@@ -1,0 +1,20 @@
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# First carry-save addition stage
+s1, k1 = csa(p0, p1)
+s2, k2 = csa(s1, k1)
+s3, k3 = csa(s2, k2)
+
+# Second carry-save addition stage
+t1 = add(s3, p2)
+t2, k4 = csa(t1, k3)
+
+# Third carry-save addition stage
+t3 = add(t2, p3)
+t4, k5 = csa(t3, k4)
+
+# Final carry-save addition stage
+acc_out = add(t4, k5)

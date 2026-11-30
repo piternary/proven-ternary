@@ -1,0 +1,14 @@
+pah0 = join(ah0_5, shift(0, 2))   # width B+3, value ah0_5
+low0 = add(lo(pah0, W-1), c0r)    # lo(pah0, W-1) width W-1; add with c0r(1 trit) -> max(W-1,1)+1 = W trits
+ls0 = lo(low0, W-1)               # low sum, width W-1
+lc0 = hi(low0, W-1)               # carry, width W - (W-1) = 1
+# high options: hi(pah0, W-1) width (B+3)-(W-1) = B - W + 4
+hi0 = hi(pah0, W-1)
+hm0 = add(hi0, -1)                # width (B-W+4)+1
+h00 = add(hi0, 0)                 # width (B-W+4)+1
+hp0 = add(hi0, 1)                 # width (B-W+4)+1
+hs0 = sel(lc0, hm0, h00, hp0)     # width B-W+4+1
+# combine
+h0 = join(ls0, hs0)               # width (W-1) + (B-W+5) = B+4
+hh0 = lo(h0, A-(W+3))             # width B (= A-(W+3))
+acc_out0 = join(l0r, hh0)

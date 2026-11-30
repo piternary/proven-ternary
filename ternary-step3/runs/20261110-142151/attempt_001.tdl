@@ -1,0 +1,41 @@
+# Improved TDL program using carry-select method
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Low parts of the products
+low_p0 = lo(p0, W)
+low_p1 = lo(p1, W)
+low_p2 = lo(p2, W)
+low_p3 = lo(p3, W)
+
+# High parts of the products
+hi_p0 = hi(p0, W)
+hi_p1 = hi(p1, W)
+hi_p2 = hi(p2, W)
+hi_p3 = hi(p3, W)
+
+# Add low parts together
+low_sum = add(low_p0, low_p1)
+low_sum = add(low_sum, low_p2)
+low_sum = add(low_sum, low_p3)
+
+# Compute high parts for all possible carries
+high_m1 = add(hi_p0, hi_p1, -1)
+high_0 = add(hi_p0, hi_p1)
+high_p1 = add(hi_p0, hi_p1, 1)
+high_m2 = add(high_m1, hi_p2, -1)
+high_02 = add(high_m1, hi_p2)
+high_p2 = add(high_m1, hi_p2, 1)
+high_m3 = add(high_m2, hi_p3, -1)
+high_03 = add(high_m2, hi_p3)
+high_p3 = add(high_m2, hi_p3, 1)
+
+# Select the correct high part based on the carry
+high = sel(hi_p0, high_m1, high_0, high_p1)
+high = sel(hi_p1, high_m2, high_02, high_p2)
+high = sel(hi_p2, high_m3, high_03, high_p3)
+
+# Join the low and high parts
+acc_out = join(lo(low_sum, W), high)

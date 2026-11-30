@@ -1,0 +1,16 @@
+# Improved design using a carry-save adder tree
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+s0, k0 = csa(p0, p1)
+s1, k1 = csa(s0, k0)
+s2, k2 = csa(s1, k1)
+s3, k3 = csa(s2, k2)
+
+s4, k4 = csa(s3, k3, p2)
+s5, k5 = csa(s4, k4, p1)
+s6, k6 = csa(s5, k5, p0)
+
+acc_out = add(acc, s6)

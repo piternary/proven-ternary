@@ -1,0 +1,21 @@
+# Improved balanced ternary arithmetic circuit using CSA for parallel summing
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+s0, k0 = csa(p0, p1, 0)
+s1, k1 = csa(p2, p3, 0)
+s2, k2 = csa(s0, s1, k0)
+s3, k3 = csa(k1, 0, k2)
+s4, k4 = csa(s2, k3, 0)
+
+# Split k4 into two parts: k4_hi and k4_lo
+k4_hi = hi(k4, W)
+k4_lo = lo(k4, W)
+
+# Add k4_lo to acc
+r1 = add(acc, k4_lo)
+
+# Add k4_hi to r1
+acc_out = add(r1, k4_hi)

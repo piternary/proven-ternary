@@ -1,0 +1,15 @@
+# Improved TDL program using a carry-save adder tree
+
+# Multiply weights with activations
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Create the carry-save adder tree
+s1, k1 = csa(p0, p1, 0)  # csa(p0, p1, 0) to add p0 and p1 with no initial carry
+s2, k2 = csa(p2, p3, 0)  # csa(p2, p3, 0) to add p2 and p3 with no initial carry
+s, k = csa(s1, s2, k1 + k2)  # csa(s1, s2, k1 + k2) to combine the results with the carry
+
+# Final addition to accumulate the result
+acc_out = add(acc, s)

@@ -1,0 +1,14 @@
+# Improved TDL program using carry-save adders
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+s1, k1 = csa(p0, p1, lo(1, 1))
+s2, k2 = csa(p2, p3, lo(1, 1))
+
+s3, k3 = csa(s1, s2, lo(1, 1))
+k4 = add(k1, k2, lo(1, 1))
+k5 = add(k3, k4, lo(1, 1))
+
+acc_out = csa(acc, s3, k5)

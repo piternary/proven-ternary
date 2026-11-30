@@ -1,0 +1,20 @@
+# Improved TDL design for balanced ternary addition
+zero = 0
+
+p0 = mul(w0, x0)
+p1 = mul(w1, x1)
+p2 = mul(w2, x2)
+p3 = mul(w3, x3)
+
+# Combine products in parallel using CSAs
+s01, k01 = csa(p0, p1, zero)
+s23, k23 = csa(p2, p3, zero)
+
+# Combine results of first two CSAs
+s0123, k0123 = csa(s01, s23, zero)
+
+# Add carry from first CSA to result of second CSA
+r, carry = add(s0123, k0123, k01)
+
+# Add carry from second CSA to final result
+acc_out = add(acc, r)
